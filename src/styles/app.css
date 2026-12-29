@@ -171,7 +171,21 @@ summary {
   min-height: 92px;
   resize: vertical;
 }
-:focus-visible {
+/* Text controls use the OS insertion caret. Keep keyboard focus visible on other controls. */
+:is(input, textarea, select, [contenteditable]:not([contenteditable='false'])):focus {
+  outline: none;
+  box-shadow: none;
+  caret-color: var(--primary);
+}
+:focus-visible:not(input, textarea, select, [contenteditable]),
+input:is(
+    [type='checkbox'],
+    [type='radio'],
+    [type='button'],
+    [type='submit'],
+    [type='file'],
+    [type='range']
+  ):focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 3px;
 }

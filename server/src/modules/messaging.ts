@@ -6,6 +6,13 @@ import { notify, admins, emit, email, sms, queue } from '../jobs/events'
 import { owned } from './booking/core'
 import { closed } from '../../../shared/contracts'
 const clients = new Map<string, Set<FastifyReply>>()
+// Separate the public invalidation signal from all user-specific event payloads.
+const catalogClients = new Set<FastifyReply>()
+function catalogChanged() {
+  for (const res of catalogClients) {
+    if (!res.raw.destroyed) res.raw.write('event: CATALOG\ndata: {}\n\n')
+  }
+}
 const typing = new Map<string, { until: number; name: string }>()
 export async function listen() {
   let current: import('pg').PoolClient | undefined
@@ -33,7 +40,8 @@ export async function listen() {
     }
     conn.once('error', disconnect)
     conn.on('notification', (msg) => {
-      if (!msg.payload) return
+      if (msg.channel === 'studio_catalog') return catalogChanged()
+      if (msg.channel !== 'studio_events' || !msg.payload) return
       let payload: { userId: string; event: string; data: Fields }
       try {
         payload = JSON.parse(msg.payload)
@@ -51,6 +59,8 @@ export async function listen() {
     })
     try {
       await conn.query('listen studio_events')
+      await conn.query('listen studio_catalog')
+      catalogChanged()
     } catch {
       disconnect()
     }
@@ -64,6 +74,7 @@ export async function listen() {
     clearTimeout(retry)
     clearInterval(timer)
     for (const group of clients.values()) for (const res of group) res.raw.end()
+    for (const res of catalogClients) res.raw.end()
     const conn = current
     current = undefined
     conn?.release(true)
@@ -71,8 +82,11 @@ export async function listen() {
 }
 function stream({ user, res }: Ctx) {
   const group = clients.get(user.id) || new Set<FastifyReply>()
-  group.add(res)
   clients.set(user.id, group)
+  openStream(res, group, () => clients.delete(user.id))
+}
+function openStream(res: FastifyReply, group: Set<FastifyReply>, empty?: () => void) {
+  group.add(res)
   res.hijack()
   res.raw.writeHead(200, {
     ...(res.getHeaders() as import('node:http').OutgoingHttpHeaders),
@@ -87,7 +101,7 @@ function stream({ user, res }: Ctx) {
     clearInterval(beat)
     clearTimeout(timeout)
     group.delete(res)
-    if (!group.size) clients.delete(user.id)
+    if (!group.size) empty?.()
   })
 }
 function view(m: Row<'booking_message'>, viewer: string) {
@@ -141,6 +155,7 @@ export async function message({ p, user, body }: Ctx, isTyping = false) {
   })
 }
 export default [
+  controller('messaging/catalog', { changes: ({ res }) => openStream(res, catalogClients) }),
   controller('messaging/notifications', {
     stream,
     getMyNotifications: ({ user }) =>

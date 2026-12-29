@@ -304,19 +304,61 @@
 .filters .search {
   display: flex;
   align-items: center;
-  padding-left: 16px;
-  gap: 0;
+  padding-inline: 16px 4px;
+  gap: 10px;
+  width: min(100%, 330px);
+  cursor: text;
   border-radius: 30px;
   background: #eeeae7;
   font-weight: 400;
   min-width: 0;
   max-width: 100%;
 }
-.filters .search input {
-  background: none;
-  border: 0;
-  border-radius: 30px;
+.filters .search label {
+  cursor: text;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
+.filters .search input[type='search'] {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0;
+  font-size: 16px;
+  background: transparent;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+}
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.search .icon-btn {
+  color: var(--ink-soft);
+}
+.search-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.search-summary p {
+  font-size: 14px;
+}
+.catalog .service-group.search-results {
+  display: block;
+  max-width: 960px;
+  margin-inline: auto;
+}
+.catalog .search-results .eyebrow {
+  display: inline;
+}
+.catalog .search-results .sp-stack > .sp-row {
+  order: 0;
+}
+
 .catalog:has(.compare-bar) {
   padding-bottom: 115px;
 }

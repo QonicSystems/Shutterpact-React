@@ -2,6 +2,8 @@
 
 The browser uses the same-origin API proxy by default. JSON names use camel case. Authenticated requests supply a bearer token. Route parameters use React Router style names. The table lists the minimum role. Object-level ownership, assignment, account and lifecycle checks apply in addition.
 
+`GET /api/catalog/stream` sends server-sent events. On `INIT` or `CATALOG`, refresh `GET /api/services` to get the current active list. The feed contains no service or account data. Keep proxy buffering disabled.
+
 **user** means an active signed-in account. **crew** includes employees and both admin roles. **admin** includes super administrators. **super** is restricted to super administrators. A separate console unlock ticket is required to browse data. Payment receipts and identity callbacks have additional verification.
 
 | Method | Path | Access | Module |
@@ -158,6 +160,7 @@ The browser uses the same-origin API proxy by default. JSON names use camel case
 | GET | `/api/revisions` | user | revisions/revisions |
 | PATCH | `/api/revisions/:id` | admin | revisions/revisions |
 | DELETE | `/api/revisions/:id` | admin | revisions/revisions |
+| GET | `/api/catalog/stream` | public | messaging/catalog |
 | GET | `/api/services` | public | catalog/services |
 | GET | `/api/services/:slug` | public | catalog/services |
 | GET | `/api/services/:slug/rating` | public | catalog/services |

@@ -44,6 +44,12 @@ The web app uses React 19, strict TypeScript, Vite, React Hook Form, local varia
 
 See [HTTP operations](docs/API.md) and the [acceptance checklist](docs/ACCEPTANCE.md).
 
+## Catalogue search
+
+Search indexes the active catalogue in memory on each device. It matches words across the service name, category, slug and description. For example, "wedding candid" finds "Candid Wedding Photography" and "prewedding" finds "Pre-Wedding Shoot". Results prioritize name matches and accept small spelling mistakes. A selected category limits results until you choose All.
+
+After applying the database migrations, changes to services trigger a PostgreSQL notification at commit. Connected clients refresh the active list and rebuild the index automatically, keeping the search text. No separate indexing task is needed. Keep `/api/catalog/stream` unbuffered for immediate updates. The app refreshes after reconnecting and polls every ten seconds while the stream is unavailable and the page is visible.
+
 ## Navigating the studio
 
 The browser home pairs a photography gallery with studio services, the booking process and client reviews. Use the arrows or swipe a photograph to browse the collection. Pick a category, search the catalogue and select up to three services to compare. Open the studio assistant for WhatsApp support.

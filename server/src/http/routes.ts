@@ -181,6 +181,7 @@ export const routes = {
     delete: ['DELETE', '/api/admin/milestone-templates/:id', 'admin'],
     reorder: ['POST', '/api/admin/milestone-templates/reorder', 'admin'],
   },
+  'messaging/catalog': { changes: ['GET', '/api/catalog/stream', 'public'] },
   'messaging/notifications': {
     send: ['POST', '/api/notifications/send', 'admin'],
     stream: ['GET', '/api/notifications/stream', 'user'],

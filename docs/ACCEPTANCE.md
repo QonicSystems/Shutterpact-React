@@ -27,9 +27,9 @@ Android lint reports no issues. Gradle and Xcode emit separate toolchain diagnos
 
 | Evidence | What the checks cover |
 |---|---|
-| Vitest | Registration, booking and catalog schemas, prices, discounts, roles, month rollover, CSV, HTTP route uniqueness, opaque iOS and PWA icon sizes and mask-safe Android icons at five densities |
+| Vitest | Search ranking, word order, spelling tolerance, active catalogue changes, registration, booking and catalog schemas, prices, discounts, roles, month rollover, CSV, HTTP route uniqueness, opaque iOS and PWA icon sizes and mask-safe Android icons at five densities |
 | PostgreSQL and HTTP | Fresh migrations and seed, ownership, draft pricing, duplicate simulator receipts, agreement and document generation, rescheduling, messaging, 12 milestones, assignment, completion, manual folder, balance verification, delivery access, revisions, review, admin endpoints, refresh reuse, console, competing captures, expiry, OTP, authenticator codes, hiring, firing and rehiring |
-| Browser | Eighteen cases across Chromium desktop, touch tablet and WebKit phone. Public deep links, SSR careers, errors, registration, cancel and retry payment, signed agreement, invoice download, chat, payment history, admin navigation, console browsing, service comparison, date checking, offline home, installed layout navigation, photo browsing, category search and profile sheet |
+| Browser | Twenty-one cases across Chromium desktop, touch tablet and WebKit phone. Public deep links, SSR careers, errors, registration, cancel and retry payment, signed agreement, invoice download, chat, payment history, admin navigation, console browsing, service comparison, date checking, offline home, installed layout navigation, photo browsing, category search, profile sheet, input focus and live creation, renaming and deactivation during an active search |
 | Installation | Clean npm install and production build in a separate directory, local launcher, disposable fixture import rehearsal and applied import, native bundle and Capacitor project sync |
 
 ## Still required for release

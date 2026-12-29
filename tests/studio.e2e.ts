@@ -197,3 +197,55 @@ test('installed app navigation, photo browsing, service search and profile sheet
     await expect(nav).toBeInViewport()
   }
 })
+
+test('search retains its caret and updates live across sessions', async ({ page, request }, info) => {
+  if (info.project.name !== 'desktop')
+    await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
+  const login = await request.post('/api/auth/admin-login', {
+    data: { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD },
+  })
+  expect(login.ok()).toBeTruthy()
+  const headers = { Authorization: 'Bearer ' + (await login.json()).accessToken }
+  await page.goto('/services')
+  const input = page.getByRole('searchbox', { name: 'Find a service' })
+  await input.click()
+  await expect(input).toBeFocused()
+  await expect(input).toHaveCSS('outline-style', 'none')
+  await expect(input).toHaveCSS('box-shadow', 'none')
+  await expect(input).toHaveCSS('caret-color', 'rgb(115, 40, 103)')
+  const bounds = await page.locator('.search').evaluate((el) => {
+    const field = el.querySelector('input')!.getBoundingClientRect(),
+      icon = el.querySelector('svg')!.getBoundingClientRect()
+    return field.left > icon.right && field.right <= el.getBoundingClientRect().right + 1
+  })
+  expect(bounds).toBe(true)
+  await input.fill('weddign cand')
+  await expect(page.locator('.search-results h3').first()).toContainText('Candid Wedding Photography')
+  await page.getByRole('button', { name: 'Clear search' }).click()
+  await expect(input).toBeFocused()
+  await input.fill('prewedding')
+  await expect(page.locator('.search-results h3').first()).toContainText('Pre-Wedding Shoot')
+  const code = randomUUID().replaceAll('-', '')
+  const data = { name: 'Moonlight ' + code, category: 'PORTRAIT', price: 12000 }
+  await input.fill(code)
+  await expect(page.getByText(/No matching services/)).toBeVisible()
+  const created = await request.post('/api/services', { headers, data })
+  expect(created.ok()).toBeTruthy()
+  const path = '/api/services/' + (await created.json()).id
+  try {
+    await expect(page.locator('.search-results h3')).toHaveText(data.name, { timeout: 4500 })
+    await expect(input).toBeFocused()
+    const renamed = { ...data, name: 'Twilight ' + code }
+    expect((await request.put(path, { headers, data: renamed })).ok()).toBeTruthy()
+    await expect(page.locator('.search-results h3')).toHaveText(renamed.name, { timeout: 4500 })
+  } finally {
+    expect((await request.delete(path, { headers })).ok()).toBeTruthy()
+  }
+  await expect(page.getByText(/No matching services/)).toBeVisible({ timeout: 4500 })
+  await expect(input).toHaveValue(code)
+  await page.goto('/auth/login')
+  const email = page.locator('input[name=email]')
+  await email.click()
+  await expect(email).toHaveCSS('outline-style', 'none')
+  await expect(email).toHaveCSS('caret-color', 'rgb(115, 40, 103)')
+})

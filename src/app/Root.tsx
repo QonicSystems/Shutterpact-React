@@ -13,6 +13,7 @@ import Privacy from '../features/legal/Privacy'
 import Terms from '../features/legal/Terms'
 import Refund from '../features/legal/Refund'
 import { Portfolio, Team } from '../features/portfolio/Public'
+import { useCatalogUpdates } from '../features/catalog/useCatalogUpdates'
 import Catalog, { ServiceDetail } from '../features/catalog/Catalog'
 import Auth, { ForcedReset, landing } from '../features/auth/Auth'
 import { useCart, loadCart } from '../features/cart/store'
@@ -306,6 +307,7 @@ export default function Root() {
     void bootstrap().catch(() => useIdentity.setState({ loading: false }))
   }, [])
   useNavigation()
+  useCatalogUpdates(['/', '/services', '/admin/services'].includes(pathname))
   const app = useAppMode()
   return (
     <div className={app ? 'app-shell ' + (android ? 'is-android' : 'is-ios') : 'web-shell'}>

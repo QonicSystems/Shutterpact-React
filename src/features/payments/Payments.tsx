@@ -1,6 +1,6 @@
 import { useSearchParams, useNavigate, Link } from 'react-router'
 import { useState } from 'react'
-import { api, useConfig, useData, invalidate, download } from '../../services/http'
+import { api, useConfig, useData, invalidate, download, useIdentity } from '../../services/http'
 import { base, browse, native } from '../../platform'
 import { Button, Notice, Result, date, stamp, Status, Dialog } from '../../components/ui'
 import { price } from '../../../shared/contracts'
@@ -115,6 +115,8 @@ export function usePayment() {
   }
 }
 export function Simulator() {
+  // A form navigation during refresh can interrupt the session cookie update.
+  const restoring = useIdentity((state) => state.loading)
   const [params] = useSearchParams(),
     config = useConfig(),
     order = params.get('orderId'),
@@ -129,10 +131,10 @@ export function Simulator() {
             <strong className="sp-money">{price(+amount, 2)}</strong>
             <p>No money will be charged.</p>
             <input type="hidden" name="orderId" value={order} />
-            <button className="btn btn-primary" name="outcome" value="SUCCESS">
+            <button className="btn btn-primary" disabled={restoring} name="outcome" value="SUCCESS">
               Simulate success
             </button>
-            <button className="btn btn-outline" name="outcome" value="FAILURE">
+            <button className="btn btn-outline" disabled={restoring} name="outcome" value="FAILURE">
               Cancel payment
             </button>
           </form>

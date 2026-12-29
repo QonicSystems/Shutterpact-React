@@ -1,9 +1,10 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { ArrowUpRight, Check, Plus, Trash2, Search } from 'lucide-react'
+import { ArrowUpRight, Check, Plus, Trash2, Search, X } from 'lucide-react'
 import { categories, price, type Product, type Review } from '../../../shared/contracts'
 import { useData, toast } from '../../services/http'
 import { Button, Dialog, label, Result } from '../../components/ui'
+import { buildIndex } from './search'
 import { useCart } from '../cart/store'
 import { ServiceDates } from '../availability/Calendar'
 export const image = (item: Product) =>
@@ -140,19 +141,27 @@ export default function Catalog() {
         bar.getBoundingClientRect().left -
         (bar.clientWidth - current.offsetWidth) / 2
   }, [filter])
+  const input = useRef<HTMLInputElement>(null)
   const selected = query.data?.filter((item) => ids.includes(item.id)) || []
-  const matches = (query.data || []).filter(
-    (item) =>
-      (filter === 'ALL' || filter === item.category) &&
-      [item.name, item.description, item.category]
-        .join(' ')
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
-  )
+  const activeIds = selected.map((item) => item.id)
+  const lookup = useMemo(() => buildIndex(query.data ?? []), [query.data])
+  const results = useMemo(() => lookup(search), [lookup, search])
+  const matches = filter === 'ALL' ? results : results.filter((item) => item.category === filter)
   function toggle(s: Product) {
-    if (ids.includes(s.id)) choose(ids.filter((id) => s.id !== id))
-    else if (ids.length < 3) choose([...ids, s.id])
+    if (activeIds.includes(s.id)) choose(activeIds.filter((id) => id !== s.id))
+    else if (activeIds.length < 3) choose([...activeIds, s.id])
     else toast('Compare up to three services.', true)
+  }
+  function card(s: Product) {
+    return <Card key={s.id} item={s} selected={activeIds.includes(s.id)} compare={() => toggle(s)} />
+  }
+  function changeCategory(key: string) {
+    setParams(key === 'ALL' ? {} : { category: key }, { replace: true })
+    window.scrollTo(0, 0)
+  }
+  function changeSearch(text: string) {
+    find(text)
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' })
   }
   return (
     <main className="catalog wrap">
@@ -162,26 +171,50 @@ export default function Catalog() {
         <p>Compare up to three services or select a shoot to check dates.</p>
       </section>
       <div className="filters">
-        <label className="search">
-          <Search size={18} />
+        <form
+          role="search"
+          className="search"
+          onSubmit={(e) => {
+            e.preventDefault()
+            input.current?.blur()
+          }}
+        >
+          <label htmlFor="catalog-search">
+            <Search size={18} aria-hidden />
+            <span className="visually-hidden">Find a service</span>
+          </label>
           <input
+            id="catalog-search"
             type="search"
+            ref={input}
             value={search}
-            aria-label="Find a service"
             placeholder="Find a service"
-            onChange={(e) => find(e.target.value)}
+            autoCorrect="off"
+            autoCapitalize="none"
+            autoComplete="off"
+            enterKeyHint="search"
+            maxLength={150}
+            spellCheck={false}
+            onChange={(e) => changeSearch(e.target.value)}
           />
-        </label>
-        <div ref={categoriesBar} className="sp-tabs">
-          {['ALL', ...categories].map((k) => (
+          {search && (
             <button
-              key={k}
-              aria-pressed={k === filter}
+              type="button"
+              className="icon-btn"
+              aria-label="Clear search"
+              onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
-                setParams(k === 'ALL' ? {} : { category: k }, { replace: true })
-                window.scrollTo(0, 0)
+                changeSearch('')
+                input.current?.focus()
               }}
             >
+              <X size={18} />
+            </button>
+          )}
+        </form>
+        <div ref={categoriesBar} className="sp-tabs">
+          {['ALL', ...categories].map((k) => (
+            <button key={k} aria-pressed={k === filter} onClick={() => changeCategory(k)}>
               {label(k)}
             </button>
           ))}
@@ -189,7 +222,35 @@ export default function Catalog() {
       </div>
       <Result query={query}>
         {() =>
-          matches.length ? (
+          search.trim() ? (
+            <div className="service-group search-results">
+              <div className="search-summary">
+                <p role="status">
+                  {matches.length
+                    ? matches.length + (matches.length === 1 ? ' service' : ' services')
+                    : 'No matching services.'}
+                  {filter !== 'ALL' && ' in ' + label(filter)}
+                </p>
+                {matches.length < results.length && (
+                  <button type="button" className="text-link" onClick={() => changeCategory('ALL')}>
+                    Show all {results.length} results
+                  </button>
+                )}
+                {!matches.length && (
+                  <Button
+                    action={() => {
+                      changeSearch('')
+                      changeCategory('ALL')
+                      input.current?.focus()
+                    }}
+                  >
+                    Clear filters
+                  </Button>
+                )}
+              </div>
+              {matches.map(card)}
+            </div>
+          ) : matches.length ? (
             <>
               {categories.map((key) => {
                 const group = matches.filter((item) => item.category === key)
@@ -207,11 +268,7 @@ export default function Catalog() {
                         </small>
                       </h2>
                     </div>
-                    <div>
-                      {group.map((s) => (
-                        <Card key={s.id} item={s} selected={ids.includes(s.id)} compare={() => toggle(s)} />
-                      ))}
-                    </div>
+                    <div>{group.map(card)}</div>
                   </section>
                 ) : null
               })}
@@ -240,7 +297,7 @@ export default function Catalog() {
           <Button action={() => choose([])}>Clear</Button>
         </div>
       )}
-      {show && (
+      {show && selected.length > 0 && (
         <Dialog title="Compare services" close={() => open(false)} wide>
           <div className="sp-grid">
             {selected.map((s) => (
