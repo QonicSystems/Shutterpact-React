@@ -1,0 +1,87 @@
+{
+  "name": "shutterpact-react",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "shared/contracts"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n web,api,worker \"vite\" \"npm run dev -w server\" \"npm run worker -w server\"",
+    "build": "npm run typecheck && npm run build -w server && npm run build:web",
+    "build:web": "vite build && vite build --ssr src/entry-server.tsx --outDir dist/ssr",
+    "start": "node --env-file-if-exists=.env web.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p server",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run && node scripts/studio.mjs integration",
+    "test:e2e": "npm run build && node scripts/studio.mjs browser",
+    "db:migrate": "npm run migrate -w server",
+    "db:seed": "npm run seed -w server",
+    "mobile": "node scripts/native.mjs && vite build --mode native --outDir dist/native && cap sync",
+    "local": "node scripts/local.mjs",
+    "test:integration": "node scripts/studio.mjs integration",
+    "brand": "node scripts/brand.mjs",
+    "local:ios": "node scripts/device.mjs ios",
+    "local:android": "node scripts/device.mjs android"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-secure-storage": "^9",
+    "@capacitor/android": "^9",
+    "@capacitor/app": "^9",
+    "@capacitor/browser": "^9",
+    "@capacitor/core": "^9",
+    "@capacitor/filesystem": "^9",
+    "@capacitor/ios": "^9",
+    "@capacitor/share": "^9",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@fontsource-variable/dm-sans": "^5",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/playfair-display": "^5",
+    "@hookform/resolvers": "^5.2.2",
+    "@tanstack/react-query": "^5.90.0",
+    "canvas-confetti": "^1.9.4",
+    "dompurify": "^3.3.0",
+    "heic2any": "0.0.4",
+    "lucide-react": "^0.562.0",
+    "qrcode": "^1.5.4",
+    "quill": "2.0.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-hook-form": "^7.66.0",
+    "react-router": "^7.13.0",
+    "zod": "^4.2.0",
+    "zustand": "^5.0.9"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9",
+    "@eslint/js": "^9",
+    "@playwright/test": "^1.58",
+    "@testing-library/react": "^16",
+    "@types/canvas-confetti": "^1",
+    "@types/node": "^24",
+    "@types/qrcode": "^1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "concurrently": "^9",
+    "embedded-postgres": "18.7.0-beta.19",
+    "eslint": "^9",
+    "eslint-plugin-react-hooks": "^7",
+    "jsdom": "^27",
+    "prettier": "^3",
+    "sharp": "^0.35.6",
+    "tsx": "^4",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8",
+    "vite": "^7.3.0",
+    "vitest": "^4"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
+    }
+  }
+}

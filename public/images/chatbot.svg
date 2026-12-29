@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+  <linearGradient id="streak" x1="8%" y1="68%" x2="92%" y2="32%">
+    <stop stop-color="#7123f0"/><stop offset=".36" stop-color="#9d29d7"/>
+    <stop offset=".69" stop-color="#cc2da8"/><stop offset="1" stop-color="#fb2e7e"/>
+  </linearGradient>
+  <linearGradient id="pact" gradientUnits="userSpaceOnUse" x1="1178" y1="1559" x2="1617" y2="1409">
+    <stop stop-color="#651799"/><stop offset=".56" stop-color="#b21d7a"/><stop offset="1" stop-color="#ee1856"/>
+  </linearGradient>
+</defs><g transform="translate(512 512) scale(1.0864745011086474) translate(-1039 -913)"><path fill="url(#streak)" d="M742 747 1041 551V645L742 841Z M742 874 1254 542 1040 720V770L742 966Z M742 999 1414 560 1040 849V895L588 1194 742 1053Z M1039 929 1490 634 1337 776V827L664 1266 1039 978Z M1039 1055 1337 860V953L825 1284 1039 1106Z M1039 1179 1337 985V1078L1039 1274Z"/></g></svg>

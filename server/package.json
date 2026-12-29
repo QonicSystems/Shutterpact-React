@@ -1,0 +1,50 @@
+{
+  "name": "@sp/server",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "worker": "tsx src/worker.ts",
+    "build": "tsc",
+    "start": "node dist/server/src/main.js",
+    "start:worker": "node dist/server/src/worker.js",
+    "migrate": "tsx db/migrate.ts",
+    "seed": "tsx db/seed.ts",
+    "admin": "tsx tools/admin.ts",
+    "import": "tsx tools/import/index.ts"
+  },
+  "dependencies": {
+    "@nestjs/core": "^11",
+    "@nestjs/common": "^11",
+    "@nestjs/platform-fastify": "^11",
+    "fastify": "^5",
+    "@fastify/formbody": "^8",
+    "@fastify/cookie": "^11",
+    "@fastify/cors": "^11",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7.8",
+    "pg": "^8.16",
+    "drizzle-orm": "^0.45",
+    "zod": "^4.2",
+    "dotenv": "^17",
+    "decimal.js": "^10",
+    "nodemailer": "^11.4.1",
+    "pdfkit": "^0.17.2",
+    "sanitize-html": "^2.17",
+    "paytmchecksum": "^1.5.1",
+    "bcryptjs": "^3",
+    "jose": "^6",
+    "otpauth": "^9.4",
+    "google-auth-library": "^10.5",
+    "luxon": "^3.7",
+    "csv-stringify": "^6.6"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31",
+    "@types/pg": "^8",
+    "@types/pdfkit": "^0.17",
+    "@types/nodemailer": "^7",
+    "@types/sanitize-html": "^2",
+    "@types/luxon": "^3.7"
+  }
+}
