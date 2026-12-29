@@ -157,3 +157,43 @@ test('offline home excludes private endpoints from the public cache', async ({ p
   })
   expect(urls.some((s) => s.includes('/api/') || s.includes('/dashboard'))).toBe(false)
 })
+
+test('installed app navigation, photo browsing, service search and profile sheet', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))
+  await page.goto('/')
+  const nav = page.getByRole('navigation', { name: 'App navigation' })
+  await expect(nav).toBeVisible()
+  await expect(page.locator('footer,.site-header')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Next photograph' }).click()
+  await expect(page.locator('.showcase figcaption a')).toContainText('Portraits')
+  await page.locator('.categories').getByRole('link', { name: 'Drone' }).click()
+  await expect(page.locator('.group-cover h2')).toContainText('Drone')
+  const search = page.getByRole('searchbox', { name: 'Find a service' })
+  await search.fill('xyznone123')
+  await expect(page.getByText(/No matching services/)).toBeVisible()
+  await page.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(search).toHaveValue('')
+  await page.getByRole('button', { name: 'Add to cart' }).first().click()
+  await page.getByRole('link', { name: 'Cart, 1 items' }).click()
+  await expect(page.locator('.cart-item')).toBeVisible()
+  await page.getByRole('button', { name: 'Back', exact: true }).click()
+  await expect(page.locator('.catalog')).toBeVisible()
+  await nav.getByRole('button', { name: 'Profile' }).click()
+  const profile = page.getByRole('dialog', { name: 'Profile' })
+  await profile.getByRole('link', { name: 'Team' }).click()
+  await expect(profile).toHaveCount(0)
+  await expect(page.locator('.portraits')).toBeVisible()
+  await nav.getByRole('link', { name: 'Home' }).click()
+  await expect(page.locator('main h1')).toHaveText('Explore')
+  for (const [width, height] of [
+    [320, 640],
+    [667, 375],
+    [1024, 768],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth))
+      .toBeLessThanOrEqual(1)
+    await expect(nav).toBeInViewport()
+  }
+})

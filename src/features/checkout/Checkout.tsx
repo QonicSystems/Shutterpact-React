@@ -212,10 +212,10 @@ export default function Checkout() {
   }
   return (
     <main className="wrap">
-      <section className="compact box sp-stack">
+      <section className="compact checkout sp-stack">
         <p className="eyebrow">Booking • Step {step} of 4</p>
         <h1>{['Review cart', 'Event details', 'Choose a date', 'Review & pay'][step - 1]}</h1>
-        <div className="sp-tabs">
+        <div className="sp-tabs booking-steps">
           {['Cart', 'Event', 'Date', 'Payment'].map((title, i) => (
             <button
               key={title}
@@ -239,7 +239,7 @@ export default function Checkout() {
           <>
             {(step === 1 || step === 4) &&
               items.map((s) => (
-                <article key={s.id} className="line sp-row">
+                <article key={s.id} className="line sp-row cart-item">
                   <Photo alt="" src={image(s)} />
                   <div className="grow">
                     <strong>{s.name}</strong>

@@ -4,15 +4,15 @@
 
 This build runs against the standalone API and PostgreSQL on the development Mac. Start `npm run local`, then run `npm run local:ios` or `npm run local:android` in a second terminal. Both launchers generate a local build without public domain associations. Production signing and live external services are outside this local test.
 
-The source artwork lives in `scripts/brand.mjs`. Check the launcher, launch screen, header, footer, account sign-in and assistant mark together. Check document headers on an invoice, agreement and employment offer. The email template embeds the horizontal logo by content ID. Provider delivery still requires a live mail check.
+The source artwork lives in `scripts/brand.mjs`. Check the launcher, launch screen, header, footer, account sign-in and assistant button together. Check document headers on an invoice, agreement and employment offer. The email template embeds the horizontal logo by content ID. Provider delivery still requires a live mail check.
 
 | Platform | Verified locally |
 | --- | --- |
 | iOS | Xcode 27.3, iPhone 18 Pro and iPad mini (A20 Pro) simulators on the 27.3 runtime. Compiled the Debug project with Xcode local signing, installed and launched it, and checked the stacked launch artwork and rendered home screen. Local signing supplies the simulator application identifier needed for Keychain. |
-| Android | Pixel 7 AVD on Android 17, API 37. Built and verified a debug-signed APK. Android lint reported no issues. Both instrumentation tests passed. Opened the 53-service local catalog, signed in as local staff, checked the dashboard in landscape, sent the app to the background, resumed and signed out. Confirmed that Back closes the open menu and navigates from Services to Home. |
-| Web | Captured home, sign-in and catalog layouts at widths from 320 to 2560 pixels. Verified no horizontal page overflow, clipped main heading or collision between home booking controls and the floating contact buttons at the sampled sizes. Browser tests verify the logo loads on public routes and the cached home page. |
+| Android | Pixel 7 AVD on Android 17, API 37. Built and verified a debug-signed APK. Android lint reported no issues. Both instrumentation tests passed on the earlier local build. On the redesigned build, opened the drone category, checked the profile sheet and swiped through home photographs. Confirmed that Back closes the profile sheet and navigates from Services to Home. |
+| Web | Checked both navigation layouts for horizontal page overflow and clipped heading bounds on eight public routes at widths from 320 to 2560 pixels. Browser tests verify the logo loads on public routes and the cached home page. |
 
-The local artifacts live in the ignored `release-artifacts/` directory on the build Mac. The Android APK targets API 37 with a minimum of API 26. The two Apple simulator ZIPs each contain a locally signed `App.app`. These builds are configured for local testing only. The commands below repeat the checks on a booted local AVD after `npm run local:android`. Select the serial shown by the launcher.
+The redesigned builds, screenshots and checksums live in the ignored `release-artifacts/redesign/` directory on the build Mac. The parent folder retains the earlier build. The Android APK targets API 37 with a minimum of API 26. The Apple simulator ZIP contains one locally signed `App.app` for both iPhone and iPad simulators. These builds are configured for local testing only. The commands below repeat the checks on a booted local AVD after `npm run local:android`. Select the serial shown by the launcher.
 
 ```sh
 cd android
@@ -29,7 +29,7 @@ Android lint reports no issues. Gradle and Xcode emit separate toolchain diagnos
 |---|---|
 | Vitest | Registration, booking and catalog schemas, prices, discounts, roles, month rollover, CSV, HTTP route uniqueness, opaque iOS and PWA icon sizes and mask-safe Android icons at five densities |
 | PostgreSQL and HTTP | Fresh migrations and seed, ownership, draft pricing, duplicate simulator receipts, agreement and document generation, rescheduling, messaging, 12 milestones, assignment, completion, manual folder, balance verification, delivery access, revisions, review, admin endpoints, refresh reuse, console, competing captures, expiry, OTP, authenticator codes, hiring, firing and rehiring |
-| Browser | Fifteen scenarios across Chromium desktop, touch tablet and WebKit phone. Public deep links, SSR careers, errors, registration, cancel and retry payment, signed agreement, invoice download, chat, payment history, admin navigation, console browsing, service comparison, date checking and offline home |
+| Browser | Eighteen cases across Chromium desktop, touch tablet and WebKit phone. Public deep links, SSR careers, errors, registration, cancel and retry payment, signed agreement, invoice download, chat, payment history, admin navigation, console browsing, service comparison, date checking, offline home, installed layout navigation, photo browsing, category search and profile sheet |
 | Installation | Clean npm install and production build in a separate directory, local launcher, disposable fixture import rehearsal and applied import, native bundle and Capacitor project sync |
 
 ## Still required for release

@@ -1,242 +1,248 @@
+import { useRef, useState } from 'react'
 import { Link } from 'react-router'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Aperture,
+  CalendarDays,
+  Drama,
+  Plane,
+  Image,
+  UserRound,
+  SlidersHorizontal,
+  type LucideIcon,
+} from 'lucide-react'
+import { categories } from '../../../shared/contracts'
+import { Counter, label } from '../../components/ui'
 import { Featured, Reviews } from '../catalog/Catalog'
-import { Counter } from '../../components/ui'
+import { useIdentity } from '../../services/http'
+import { landing } from '../auth/Auth'
+import { useCart } from '../cart/store'
+
+const collection = [
+  ['hero_wedding.png', 'Weddings', 'WEDDING', 'Newlyweds walking through the château gardens'],
+  ['service-portrait.jpg', 'Portraits', 'PORTRAIT', 'A couple in the evening light'],
+  ['service-wedding.jpg', 'Ceremonies', 'WEDDING', 'Wedding ceremony under a floral canopy'],
+  ['service-drone.jpg', 'Aerial films', 'DRONE', 'An evening event filmed from above'],
+]
+function Showcase({ app = false }: { app?: boolean }) {
+  const [index, select] = useState(0)
+  const touch = useRef<{ clientX: number; clientY: number } | null>(null)
+  const [file, title, category, alt] = collection[index]
+  function move(step: number) {
+    select((index + step + collection.length) % collection.length)
+  }
+  return (
+    <figure
+      className="showcase"
+      aria-label="Studio photographs"
+      onTouchStart={(e) => {
+        touch.current = e.touches.length === 1 ? e.touches[0] : null
+      }}
+      onTouchEnd={(e) => {
+        if (!touch.current) return
+        const x = e.changedTouches[0].clientX - touch.current.clientX
+        if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(e.changedTouches[0].clientY - touch.current.clientY))
+          move(x < 0 ? 1 : -1)
+        touch.current = null
+      }}
+    >
+      <Link to={'/services?category=' + category} className="showcase-photo">
+        <img key={file} className="print" src={'/images/' + file} alt={alt} fetchPriority="high" />
+      </Link>
+      <figcaption>
+        <Link to={'/services?category=' + category} aria-live="polite">
+          {!app && <small>0{index + 1}</small>}
+          {title} <ArrowUpRight size={16} />
+        </Link>
+        <div className="frames">
+          <button aria-label="Previous photograph" onClick={() => move(-1)}>
+            <ArrowLeft size={19} />
+          </button>
+          <span className="exposures" aria-hidden>
+            {collection.map(([key], i) => (
+              <i key={key} className={index === i ? 'current' : ''} />
+            ))}
+          </span>
+          <button aria-label="Next photograph" onClick={() => move(1)}>
+            <ArrowRight size={19} />
+          </button>
+        </div>
+      </figcaption>
+    </figure>
+  )
+}
+const steps = [
+  ['Choose coverage', 'Compare prices and check availability for your dates.'],
+  ['Reserve your date', 'Pay 30% to book. The balance is due after you approve the work.'],
+  ['Follow the shoot', 'Check your booking for updates from filming through editing.'],
+  ['Download your files', 'Approve the final work and download your photos and films.'],
+]
+function Process() {
+  return (
+    <ol className="process">
+      {steps.map(([name, text]) => (
+        <li key={name}>
+          <h3>{name}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
+function Journal() {
+  return (
+    <section className="testimonials" id="testimonials-section">
+      <h2>Client stories</h2>
+      <Reviews />
+    </section>
+  )
+}
 export default function Home() {
   return (
-    <main className="premium-home">
-      <section className="ph-hero">
-        <div className="ph-hero-content animate-in">
-          <p className="eyebrow" style={{ color: 'var(--ph-accent)' }}>
-            Every Click, A Promise Kept
-          </p>
+    <main className="studio-home">
+      <section className="opening">
+        <div className="intro">
+          <p className="eyebrow">Photography &amp; film</p>
           <h1>
-            Capturing <span>Moments</span>
+            Capturing life
             <br />
-            With True Accountability
+            <em>as it unfolds.</em>
           </h1>
-          <p className="lead">
-            Experience high-end photography and cinematography backed by milestone payments, real-time
-            tracking, and contract-enforced delivery.
+          <p>
+            Wedding films, portraits and event photography across India. Choose your coverage and check
+            dates with our studio.
           </p>
-          <div className="actions">
-            <Link className="btn btn-primary btn-large" to="/services">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M8 2v4" />
-                <path d="M16 2v4" />
-                <rect width="18" height="18" x="3" y="4" rx="2" />
-                <path d="M3 10h18" />
-              </svg>
-              Book Your Shoot
+          <div className="sp-row">
+            <Link className="btn btn-primary" to="/services">
+              Book a shoot <ArrowUpRight size={18} />
             </Link>
-            <Link className="btn btn-outline btn-large" to="/services">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
-                <circle cx="12" cy="13" r="3" />
-              </svg>
-              Explore Catalogue
+            <Link className="text-link" to="/portfolio">
+              View portfolio <ArrowRight size={17} />
             </Link>
           </div>
         </div>
-        <div className="ph-hero-media animate-in delay-1">
-          <img src="/images/hero_wedding.png" alt="Premium Wedding Photography" />
-        </div>
+        <Showcase />
       </section>
-
-      <div className="ph-stats-wrapper animate-in delay-2">
-        <div className="ph-stats">
-          <div>
-            <Counter amount={2500} label="2,500+" />
-            <span>Events Covered</span>
+      <dl className="numbers">
+        {[
+          [2500, '2,500+', 'Events covered'],
+          [98, '98%', 'On-time delivery'],
+          [0, '₹0', 'Hidden charges'],
+          [4.9, '4.9/5', 'Client rating'],
+        ].map(([amount, value, text]) => (
+          <div key={text}>
+            <dt>{text}</dt>
+            <dd>
+              <Counter amount={Number(amount)} label={String(value)} />
+            </dd>
           </div>
-          <div>
-            <Counter amount={98} label="98%" />
-            <span>On-Time Delivery</span>
-          </div>
-          <div>
-            <Counter amount={0} label="₹0" />
-            <span>Hidden Charges</span>
-          </div>
-          <div>
-            <Counter amount={4.9} label="4.9/5" />
-            <span>Client Rating</span>
-          </div>
+        ))}
+      </dl>
+      <section>
+        <div className="sp-row spread">
+          <h2>Studio services</h2>
+          <Link className="text-link" to="/services">
+            All services <ArrowUpRight size={17} />
+          </Link>
         </div>
-      </div>
-
-      <section className="ph-process">
-        <div className="ph-section-header animate-in">
-          <p className="eyebrow" style={{ color: 'var(--ph-accent)' }}>
-            The Process
-          </p>
-          <h2>Seamless & Secure</h2>
-        </div>
-        <div className="ph-process-grid">
-          <div className="ph-step-card animate-in">
-            <div className="ph-step-number">01</div>
-            <h3>Curate Services</h3>
-            <p>Build a bespoke package from our verified photography and cinematography services.</p>
-          </div>
-          <div className="ph-step-card animate-in delay-1">
-            <div className="ph-step-number">02</div>
-            <h3>Secure Booking</h3>
-            <p>Pay a 30% advance. The balance remains protected until final delivery is approved.</p>
-          </div>
-          <div className="ph-step-card animate-in delay-2">
-            <div className="ph-step-number">03</div>
-            <h3>Live Tracking</h3>
-            <p>Monitor your project's milestones in real-time through your personalized dashboard.</p>
-          </div>
-          <div className="ph-step-card animate-in delay-3">
-            <div className="ph-step-number">04</div>
-            <h3>Approve & Download</h3>
-            <p>Clear your balance and download high-resolution files after payment verification.</p>
-          </div>
-        </div>
+        <Featured />
       </section>
-
-      <section className="ph-dark-feature">
-        <div className="ph-dark-media animate-in">
-          <img src="/images/cinema_rig.png" alt="High-End Cinematography Rig" />
-        </div>
-        <div className="ph-dark-content animate-in delay-1">
-          <p className="eyebrow" style={{ color: 'var(--ph-accent)' }}>
-            Cinematic Quality
-          </p>
+      <section className="about-studio">
+        <img
+          loading="lazy"
+          className="print"
+          src="/images/cinema_rig.png"
+          alt="Filmmakers setting up a cinema camera"
+        />
+        <div>
+          <p className="eyebrow">Behind the lens</p>
           <h2>
-            Hollywood Gear.
+            On set with
             <br />
-            Professional Crews.
+            <em>the studio.</em>
           </h2>
           <p>
-            We deploy state-of-the-art cinema cameras, premium lenses, and advanced lighting to ensure your
-            memories are captured with breathtaking fidelity and depth.
+            Our photographers and filmmakers work together on location, with 4K and 6K cameras, licensed
+            drone pilots and studio sound.
           </p>
-          <ul
-            style={{
-              listStyle: 'none',
-              padding: '0',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '16px',
-              marginBottom: '40px',
-            }}
-          >
-            <li style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '16px' }}>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--ph-accent)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              <strong>4K & 6K Cinematic Resolution</strong>
-            </li>
-            <li style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '16px' }}>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--ph-accent)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              <strong>Licensed Drone Operators</strong>
-            </li>
-            <li style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '16px' }}>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="var(--ph-accent)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              <strong>Studio-Grade Sound Design</strong>
-            </li>
-          </ul>
-          <Link
-            className="btn btn-primary"
-            to="/services"
-            style={{
-              padding: '12px 28px',
-              borderRadius: '8px',
-              fontWeight: '700',
-              textTransform: 'uppercase',
-              letterSpacing: '1px',
-              display: 'inline-block',
-            }}
-          >
-            Discover Services
+          <Link className="text-link" to="/team">
+            Meet the team <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>
-
-      <section className="ph-services-section">
-        <div className="ph-section-header animate-in">
-          <p className="eyebrow" style={{ color: 'var(--ph-accent)' }}>
-            Services
-          </p>
-          <h2>Featured Services</h2>
+      <section>
+        <h2>How booking works</h2>
+        <Process />
+      </section>
+      <Journal />
+    </main>
+  )
+}
+const icons: Record<(typeof categories)[number], LucideIcon> = {
+  WEDDING: Aperture,
+  EVENT: Drama,
+  PORTRAIT: UserRound,
+  DRONE: Plane,
+  EDITING: SlidersHorizontal,
+}
+export function AppHome() {
+  const user = useIdentity((s) => s.user)
+  const count = useCart((s) => s.items.length)
+  const work = landing(user?.role)
+  return (
+    <main className="app-home wrap">
+      <div className="app-lead">
+        <div className="sp-row spread">
+          <h1>{user ? 'Hi, ' + user.name.split(' ')[0] : 'Explore'}</h1>
+          <Link className="text-link" to="/portfolio">
+            <Image size={17} /> Portfolio
+          </Link>
         </div>
-
+        <Showcase app />
+      </div>
+      <div className="app-tools">
+        <h2>Plan a shoot</h2>
+        <div className="categories">
+          {categories.map((key) => {
+            const Icon = icons[key]
+            return (
+              <Link key={key} to={'/services?category=' + key}>
+                <span>
+                  <Icon size={23} />
+                </span>
+                {label(key)}
+              </Link>
+            )
+          })}
+        </div>
+        <Link className="resume" to={count ? '/cart' : user ? work : '/services'}>
+          <CalendarDays size={21} />
+          {count
+            ? 'Continue booking'
+            : user
+              ? work === '/dashboard'
+                ? 'My bookings'
+                : 'My workspace'
+              : 'Browse services & dates'}
+          <ArrowRight size={19} />
+        </Link>
+      </div>
+      <section className="suggestions">
+        <div className="sp-row spread">
+          <h2>Studio picks</h2>
+          <Link className="text-link" to="/services">
+            View all
+          </Link>
+        </div>
         <Featured />
-        <div style={{ textAlign: 'center', marginTop: '48px' }} className="animate-in">
-          <Link className="btn btn-primary btn-large" to="/services">
-            View Full Catalogue
-          </Link>
-        </div>
       </section>
-
-      <section className="ph-services-section" id="testimonials-section" style={{ paddingTop: '24px' }}>
-        <div className="ph-section-header animate-in">
-          <p className="eyebrow" style={{ color: 'var(--ph-accent)' }}>
-            Voices
-          </p>
-          <h2>What Clients Say</h2>
-          <p
-            style={{ maxWidth: '640px', margin: '12px auto 0', color: 'var(--ink-soft)', fontSize: '16px' }}
-          >
-            Real stories from clients across our service categories.
-          </p>
-        </div>
-        <Reviews />
-      </section>
+      <details>
+        <summary>How booking works</summary>
+        <Process />
+      </details>
+      <Journal />
     </main>
   )
 }

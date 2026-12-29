@@ -44,6 +44,14 @@ The web app uses React 19, strict TypeScript, Vite, React Hook Form, local varia
 
 See [HTTP operations](docs/API.md) and the [acceptance checklist](docs/ACCEPTANCE.md).
 
+## Navigating the studio
+
+The browser home pairs a photography gallery with studio services, the booking process and client reviews. Use the arrows or swipe a photograph to browse the collection. Pick a category, search the catalogue and select up to three services to compare. Open the studio assistant for WhatsApp support.
+
+Capacitor and installed standalone browsers use the app layout in `src/app/AppShell.tsx`. Home offers category shortcuts and resumes a draft cart. The navigation bar moves to the side on larger screens and short landscape displays. Bookings becomes Work for studio staff. Profile opens account, team, hiring and policy links. Detail screens have a back control and Android also handles system back. Use the speech bubble for help.
+
+`src/styles/design.css` contains the palette, typography and edge masks for display photographs. `public.css` handles the public screens, `app.css` the shared controls and workspaces, and `mobile.css` the installed layout. Image masks affect presentation only. They leave source files, downloads, QR codes and signatures intact.
+
 ## Feature guide
 
 ### Discovery and booking

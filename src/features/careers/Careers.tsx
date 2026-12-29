@@ -42,6 +42,7 @@ export default function Careers() {
   return (
     <main className="wrap careers sp-stack">
       <section className="sp-heading">
+        <img className="print" src="/images/service-editing.jpg" alt="Studio editing suite" />
         <p className="eyebrow">Careers at ShutterPact</p>
         <h1>Join our team</h1>
         <p>Work with photographers, editors and filmmakers across India.</p>

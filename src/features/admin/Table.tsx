@@ -282,7 +282,7 @@ export function Table({
         </Button>
       </div>
       <div className="scroller">
-        <table>
+        <table className="records">
           <thead>
             <tr>
               {keys.map((k) => (
@@ -297,14 +297,16 @@ export function Table({
                   </button>
                 </th>
               ))}
-              {actions && <th>Actions</th>}
+              {actions && <th className="action-heading">Actions</th>}
             </tr>
           </thead>
           <tbody>
             {filtered.slice(p * size, (p + 1) * size).map((r, i) => (
               <tr key={r.id || i}>
                 {keys.map((k) => (
-                  <td key={k}>{display(r[k], k)}</td>
+                  <td key={k} data-field={label(k)}>
+                    <div>{display(r[k], k)}</div>
+                  </td>
                 ))}
                 {actions && (
                   <td>

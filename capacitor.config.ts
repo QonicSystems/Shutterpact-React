@@ -3,7 +3,7 @@ const config: CapacitorConfig = {
   appId: 'com.shutterpact.studio',
   appName: 'ShutterPact',
   webDir: 'dist/native',
-  backgroundColor: '#ffffff',
+  backgroundColor: '#faf8f4',
   server: { androidScheme: 'https' },
   plugins: {
     SplashScreen: {
@@ -11,7 +11,7 @@ const config: CapacitorConfig = {
       launchAutoHide: true,
       launchFadeOutDuration: 160,
       showSpinner: false,
-      backgroundColor: '#ffffff',
+      backgroundColor: '#faf8f4',
     },
   },
   ios: { contentInset: 'never' },

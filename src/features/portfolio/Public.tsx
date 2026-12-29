@@ -31,7 +31,7 @@ export function Portfolio() {
       </section>
       <Result query={projects}>
         {(data) => (
-          <div className="sp-grid">
+          <div className="stories">
             {data.map((item) => (
               <article className="sp-card" key={item.id}>
                 <Photo src={item.coverImageUrl} alt={item.title} />
@@ -68,12 +68,6 @@ export function Portfolio() {
     </main>
   )
 }
-const portraits = [
-  '1500648767791-00dcc994a43e',
-  '1494790108377-be9c29b29330',
-  '1506794778202-cad84cf45f1d',
-  '1534528741775-53994a69daeb',
-]
 export function Team() {
   const staff = useData<Staff[]>('employees/team')
   return (
@@ -84,18 +78,10 @@ export function Team() {
       </section>
       <Result query={staff}>
         {(team) => (
-          <div className="sp-grid">
+          <div className="portraits">
             {team.map((p, i) => (
-              <article key={i} className="sp-card">
-                <Photo
-                  src={
-                    p.photoUrl ||
-                    'https://images.unsplash.com/photo-' +
-                      portraits[i % portraits.length] +
-                      '?w=500&fit=crop'
-                  }
-                  alt={p.name}
-                />
+              <article key={i} className={p.photoUrl ? 'sp-card' : 'name-only'}>
+                <Photo src={p.photoUrl} alt={p.name} />
                 <div className="sp-stack">
                   <h3>{p.name}</h3>
                   <strong>{p.designation}</strong>

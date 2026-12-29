@@ -1,5 +1,5 @@
 /* global self, caches, fetch, URL */
-const version = 'sp-public-v2'
+const version = 'sp-public-v3'
 const offline = '/offline'
 self.addEventListener('install', (event) =>
   event.waitUntil(
@@ -16,7 +16,9 @@ self.addEventListener('install', (event) =>
         '/icon-512.png',
         '/images/brand.svg',
         '/images/brand-stacked.svg',
-        '/images/chatbot.svg',
+        '/images/service-wedding.jpg',
+        '/images/service-drone.jpg',
+        '/images/service-portrait.jpg',
         '/images/hero_wedding.png',
         '/images/cinema_rig.png',
       ])

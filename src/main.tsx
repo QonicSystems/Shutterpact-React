@@ -7,8 +7,9 @@ import { native, secret } from './platform'
 import { Boundary } from './components/ui'
 import Root from './app/Root'
 import './styles/design.css'
-import './styles/public.css'
 import './styles/app.css'
+import './styles/public.css'
+import './styles/mobile.css'
 async function main() {
   const container = document.getElementById('root')!
   const data = document.getElementById('initial-state')

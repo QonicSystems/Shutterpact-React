@@ -1,0 +1,638 @@
+/* Installed app shell. Keep the navigation clear of the home indicator and system bars. */
+.app-shell {
+  --inset: clamp(17px, 5vw, 40px);
+  --rail: 0px;
+  --tabs: calc(63px + var(--sp-safe-bottom));
+  --bar: calc(55px + var(--sp-safe-top));
+  --page: min(100% - 2 * var(--inset), 1100px);
+  --glass: color-mix(in srgb, var(--paper) 94%, transparent);
+  padding-bottom: var(--tabs);
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+}
+.app-shell.is-android {
+  --tabs: calc(74px + var(--sp-safe-bottom));
+  --bar: calc(62px + var(--sp-safe-top));
+  font-family: Roboto, system-ui, sans-serif;
+}
+.app-bar {
+  height: var(--bar);
+  padding-inline: calc(var(--inset) - 7px) 9px;
+  gap: 6px;
+  background: var(--glass);
+}
+.app-bar > .brand {
+  padding-left: 7px;
+}
+.app-bar .studio-logo {
+  width: 155px;
+}
+.app-bar strong {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.app-actions {
+  margin-left: auto;
+}
+.app-tabs {
+  display: flex;
+  align-items: stretch;
+  position: fixed;
+  z-index: 90;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 4px env(safe-area-inset-right) var(--sp-safe-bottom) env(safe-area-inset-left);
+  height: var(--tabs);
+  background: var(--glass);
+  backdrop-filter: blur(22px);
+  border-top: 1px solid var(--line);
+}
+.app-tabs :is(a, button) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  flex-direction: column;
+  font-size: 11px;
+  font-weight: 500;
+  color: #685f69;
+  gap: 3px;
+}
+.app-tabs span {
+  display: grid;
+  place-items: center;
+  min-height: 25px;
+}
+.app-tabs .active {
+  color: var(--primary);
+  font-weight: 700;
+}
+.app-tabs .active svg {
+  stroke-width: 2.25;
+}
+.is-android .app-tabs {
+  background: #f6f0f3;
+  border: 0;
+}
+.is-android .app-tabs span {
+  width: min(15vw, 62px);
+  height: 32px;
+  border-radius: 28px;
+}
+.is-android .app-tabs .active span {
+  background: #eccfe6;
+}
+.is-android :is(button, .btn, .icon-btn) {
+  min-height: 48px;
+  min-width: 48px;
+}
+.is-android .app-tabs button {
+  min-width: 0;
+}
+.app-shell .wrap {
+  margin: 12px auto 28px;
+}
+.app-shell main {
+  animation: enter 0.22s ease-out;
+}
+.app-shell :is(h1, .sp-modal h2) {
+  font:
+    700 clamp(30px, 5vw, 38px)/1.15 system-ui,
+    sans-serif;
+  letter-spacing: -0.042em;
+}
+.app-shell .sp-modal h2 {
+  font-size: 23px;
+}
+.app-shell h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.app-shell h3 {
+  font-size: 17px;
+}
+.app-shell p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.app-shell .eyebrow {
+  font-size: 11px;
+}
+.app-shell .sp-heading {
+  margin-bottom: 18px;
+}
+.app-shell .sp-heading h1 {
+  margin: 0 0 10px;
+}
+.app-shell .sp-heading > .eyebrow,
+.app-shell .service-view > a,
+.app-shell .auth-screen > .print {
+  display: none;
+}
+.app-shell .sp-stack {
+  gap: 14px;
+}
+.app-shell .btn {
+  font-size: 15px;
+}
+.is-ios .btn {
+  border-radius: 14px;
+}
+.app-shell :is(.sp-stack, form) > .btn {
+  min-height: 50px;
+}
+.app-shell .box {
+  border: 0;
+  border-radius: 16px;
+}
+.app-shell .auth-screen {
+  display: block;
+  padding: 22px 0;
+}
+.app-shell .auth-screen .stacked {
+  display: block;
+  align-self: start;
+  width: 95px;
+  margin-bottom: 12px;
+}
+.app-shell .auth-screen > .box {
+  padding: 0;
+}
+.app-shell .auth-screen form {
+  margin-top: 10px;
+  gap: 18px;
+}
+.app-shell :is(input:not([type='checkbox'], [type='radio']), textarea, select) {
+  font-size: 16px;
+  min-height: 49px;
+  border-radius: 12px;
+}
+.app-shell .sp-tabs:not(.booking-steps) {
+  border: 0;
+  margin: 0 0 6px;
+  gap: 5px;
+}
+.app-shell .sp-tabs:not(.booking-steps) :is(a, button) {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 8px 13px;
+  border: 0;
+  background: #f0ebe8;
+  border-radius: 22px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.app-shell .sp-tabs:not(.booking-steps) :is(.active, [aria-pressed='true']) {
+  background: var(--ink);
+  color: white;
+}
+.app-shell .compare-bar,
+.app-shell .sp-toast {
+  bottom: calc(var(--tabs) + 12px);
+  left: calc(50% + var(--rail) / 2);
+}
+.app-shell .compare-bar {
+  padding: 9px 16px;
+  border-radius: 22px;
+  flex-wrap: nowrap;
+  gap: 9px;
+  font-size: 14px;
+}
+.app-shell .compare-bar .btn {
+  padding-inline: 14px;
+}
+.app-shell:has(.compare-bar) .sp-toast {
+  bottom: calc(var(--tabs) + 82px);
+}
+.app-shell .service-view .sp-two {
+  margin-bottom: 10px;
+}
+.app-shell .service-view .sp-stack > .sp-row .btn {
+  flex: 1;
+}
+.app-shell .catalog .filters {
+  position: sticky;
+  top: calc(var(--bar) - 1px);
+  z-index: 10;
+  background: var(--paper);
+  padding: 5px 0 7px;
+  margin-bottom: 0;
+}
+.app-shell .filters .search input {
+  min-height: 44px;
+}
+.app-shell .group-cover {
+  top: calc(var(--bar) + 95px);
+}
+.app-shell .group-cover h2 {
+  font:
+    600 20px system-ui,
+    sans-serif;
+}
+.app-shell .service-group article {
+  padding-block: 18px;
+}
+.app-shell .service-group article p {
+  font-size: 14px;
+}
+.app-shell .order-row .btn {
+  min-height: 44px;
+  font-size: 14px;
+}
+.app-shell .order-row .btn-primary {
+  background: var(--primary-subtle);
+  color: var(--primary);
+}
+.app-shell .service-group .order-row .btn {
+  padding-inline: 12px;
+}
+.app-shell .order-row label.check {
+  font-size: 13px;
+}
+.app-shell .order-row input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+}
+.app-shell .stories h3 {
+  font:
+    600 24px/1.15 system-ui,
+    sans-serif;
+}
+.app-shell .stories .sp-stack {
+  gap: 8px;
+}
+.app-shell .stories .sp-photo {
+  aspect-ratio: 1.22;
+}
+.app-shell .stories {
+  gap: 32px;
+}
+.app-shell .portraits article {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+}
+.app-shell .portraits article > :first-child {
+  width: 104px;
+  min-height: 104px;
+  margin: 0;
+  flex-shrink: 0;
+}
+.app-shell .portraits .sp-row {
+  justify-content: start;
+}
+.app-shell .portraits .sp-stack {
+  gap: 6px;
+  font-size: 14px;
+}
+.app-shell .portraits h3 {
+  font:
+    600 18px system-ui,
+    sans-serif;
+}
+.app-shell .sp-admin .sp-section {
+  font-weight: 600;
+  border: 0;
+  background: var(--primary-subtle);
+  color: var(--primary);
+}
+.app-shell .legal-content {
+  margin: 18px auto;
+}
+.app-shell .account-list {
+  display: grid;
+  min-width: 0;
+}
+.account-list a:not(.btn) {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.account-list .btn {
+  margin-bottom: 8px;
+}
+.account-list h3 {
+  margin: 24px 0 6px;
+}
+.account-list svg {
+  color: var(--primary);
+}
+.account-list a svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.app-home .showcase {
+  margin-inline: auto;
+}
+.app-home .showcase figcaption {
+  margin: -3% 0 0;
+}
+.app-home .showcase figcaption a {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.app-lead .text-link {
+  font-weight: 500;
+}
+.app-home .app-tools {
+  margin: 20px 0 28px;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 15px -6px 22px;
+}
+.categories a {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-size: clamp(11px, 3vw, 14px);
+  font-weight: 500;
+}
+.categories span {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(45px, 13vw, 60px);
+  aspect-ratio: 1;
+  color: var(--primary);
+  background: #f2e6ed;
+}
+.categories a:nth-child(even) span {
+  background: #ede7f3;
+  color: #553476;
+}
+.categories a:nth-child(3) span {
+  background: #f2e8db;
+  color: #814b2c;
+}
+.resume {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  min-height: 54px;
+  padding: 12px 18px;
+  font-size: 15px;
+  border-radius: 16px;
+}
+.resume svg:last-child {
+  margin-left: auto;
+}
+.is-android .resume {
+  border-radius: 30px;
+}
+.suggestions .picks {
+  margin-top: 6px;
+}
+.suggestions article {
+  padding: 14px 0;
+}
+.app-home details,
+.app-home .testimonials {
+  margin-top: 26px;
+}
+.app-home .review-list article {
+  background: none;
+  padding: 0;
+}
+.app-home summary {
+  font-size: 17px;
+}
+@media (max-width: 800px) {
+  .app-home .showcase {
+    margin-inline: calc(-1 * var(--inset));
+    width: calc(100% + 2 * var(--inset));
+  }
+  .app-home .showcase img {
+    aspect-ratio: 1.4;
+    max-height: 45svh;
+  }
+  .app-home .showcase figcaption {
+    margin-inline: var(--inset);
+  }
+  .app-shell .group-cover {
+    display: grid;
+    grid-template-columns: 1fr 100px;
+    align-items: center;
+  }
+  .app-shell .group-cover > :first-child {
+    grid-area: 1/2;
+    aspect-ratio: 1.55;
+  }
+  .app-shell .group-cover h2 {
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 0;
+  }
+  .app-shell .service-group {
+    gap: 0;
+  }
+  .app-shell .catalog .sp-heading p {
+    display: none;
+  }
+  .app-shell .catalog .sp-heading {
+    margin-bottom: 0;
+  }
+  .app-shell .stories article > :first-child,
+  .app-shell .service-view .sp-photo {
+    width: calc(100% + 2 * var(--inset));
+    max-width: none;
+    margin-inline: calc(-1 * var(--inset));
+  }
+  .app-shell .sp-admin .box,
+  .app-shell .wrap > .box:not(.auth-screen .box) {
+    padding: 16px;
+  }
+  .app-shell .sp-admin table {
+    font-size: 13px;
+  }
+  .app-shell .sp-admin th,
+  .app-shell .sp-admin td {
+    padding: 9px;
+  }
+  .app-shell .sp-modal,
+  .app-shell .sp-modal.wide {
+    inset: auto env(safe-area-inset-right) 0 env(safe-area-inset-left);
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - var(--sp-safe-top) - 12px);
+    border-radius: 25px 25px 0 0;
+    border: none;
+  }
+  .app-shell .sp-modal > .sp-stack {
+    padding: 21px var(--inset) calc(24px + var(--sp-safe-bottom));
+  }
+  .app-shell .sp-modal > .sp-stack > .sp-row:first-child {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+  }
+}
+@media (min-width: 801px), (orientation: landscape) and (max-height: 500px) {
+  .app-shell,
+  .app-shell.is-android {
+    --rail: 88px;
+    --tabs: 0px;
+    margin-left: var(--rail);
+  }
+  .app-tabs {
+    flex-direction: column;
+    right: auto;
+    top: 0;
+    bottom: 0;
+    height: auto;
+    width: calc(var(--rail) + env(safe-area-inset-left));
+    padding: var(--sp-safe-top) 0 var(--sp-safe-bottom) env(safe-area-inset-left);
+    border-top: none;
+    border-right: 1px solid var(--line);
+    justify-content: center;
+    gap: clamp(0px, 1vh, 16px);
+  }
+  .app-tabs :is(a, button) {
+    max-height: 80px;
+  }
+  .app-tabs span {
+    min-height: 24px;
+  }
+  .app-bar {
+    padding-right: var(--inset);
+  }
+  .app-home {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 5%;
+    align-items: center;
+  }
+  .app-home :is(.suggestions, details, .testimonials) {
+    grid-column: 1/-1;
+  }
+  .app-home .app-tools {
+    margin: 0;
+  }
+  .app-home .showcase {
+    width: 100%;
+    margin: auto;
+  }
+  .app-home .showcase figcaption {
+    margin-inline: 0;
+  }
+  .app-home .showcase img {
+    aspect-ratio: 1.3;
+  }
+  .app-shell .filters .sp-tabs {
+    order: 0;
+  }
+  .app-shell .catalog .filters {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 7px;
+  }
+  .app-shell .group-cover {
+    top: calc(var(--bar) + 130px);
+  }
+  .app-shell .service-group {
+    grid-template-columns: 28% minmax(0, 1fr);
+  }
+  .app-shell .service-group article {
+    flex-wrap: wrap;
+  }
+  .app-shell .order-row {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .app-shell .catalog .filters {
+    position: static;
+  }
+  .app-shell .group-cover {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .app-shell .group-cover > :first-child {
+    aspect-ratio: 1.45;
+  }
+  .categories span {
+    width: 44px;
+  }
+  .categories a {
+    font-size: 11px;
+  }
+  .app-shell .app-tabs {
+    overflow: auto;
+    justify-content: flex-start;
+  }
+  .app-tabs :is(a, button) {
+    min-height: 49px;
+  }
+  .app-home .showcase figcaption a {
+    font-size: 15px;
+  }
+  .app-home .showcase figcaption {
+    flex-wrap: wrap;
+  }
+  .app-home .suggestions {
+    margin-top: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .app-shell .order-row label.check {
+    font-size: 12px;
+  }
+  .app-shell .order-row .btn {
+    font-size: 13px;
+  }
+  .app-shell .service-group .order-row .btn {
+    padding-inline: 9px;
+  }
+  .app-shell .compare-bar .btn {
+    padding-inline: 10px;
+  }
+  .app-shell .app-tabs :is(a, button) {
+    font-size: 10px;
+  }
+  .app-shell .wrap > .box {
+    padding-inline: 12px;
+  }
+}
+
+.app-shell .portraits .name-only .photo-fallback {
+  width: 58px;
+  min-height: 58px;
+  font-size: 30px;
+}
+.app-shell .portraits .name-only {
+  padding: 16px 0;
+}
+.app-shell .portraits .name-only h3 {
+  font-size: 18px;
+}
+@media (max-width: 800px) {
+  .app-shell:has(
+      input:not([type='checkbox'], [type='radio']):focus,
+      textarea:focus,
+      [contenteditable='true']:focus
+    )
+    .app-tabs {
+    visibility: hidden;
+  }
+  .app-shell .app-home .process {
+    padding-inline-start: 0;
+  }
+  .app-shell .app-home .process li {
+    padding-left: 44px;
+  }
+}

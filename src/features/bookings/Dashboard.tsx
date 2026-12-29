@@ -38,7 +38,7 @@ export default function Dashboard() {
           Book a shoot
         </Link>
       </div>
-      <div className="sp-grid">
+      <div className="metrics">
         {[
           ['Bookings', rows.length],
           ['Total value', price(rows.reduce((x, b) => x + b.totalAmount, 0))],
@@ -78,7 +78,7 @@ export default function Dashboard() {
       <Result query={query} empty={<Link to="/services">Choose your first photography service →</Link>}>
         {(list) =>
           list.map((b) => (
-            <Link key={b.id} to={'/dashboard/bookings/' + b.id} className="box sp-row spread">
+            <Link key={b.id} to={'/dashboard/bookings/' + b.id} className="booking-row sp-row spread">
               <div>
                 <small>{b.referenceNo}</small>
                 <h3>{b.eventName}</h3>

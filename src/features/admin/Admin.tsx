@@ -6,6 +6,14 @@ import Workspace from '../employee/Workspace'
 import { Management } from './Management'
 import { Overview, Analytics, Integrations, Console } from './Operations'
 import { Bookings, BookingDatabase, Payments } from './Bookings'
+const groups: Record<string, string> = {
+  '': 'Studio',
+  bookings: 'Production',
+  services: 'Catalogue',
+  employees: 'People',
+  'employee-db': 'Records',
+  'system-logs': 'System',
+}
 const screens: Record<string, string> = {
   '': 'Overview',
   analytics: 'Analytics',
@@ -50,9 +58,12 @@ export default function Admin() {
     <main className="wrap sp-admin">
       <nav aria-label="Administration">
         {keys.map((k) => (
-          <NavLink end={!k} key={k} to={path(k)}>
-            {screens[k]}
-          </NavLink>
+          <div key={k}>
+            {groups[k] && <h2>{groups[k]}</h2>}
+            <NavLink end={!k} to={path(k)}>
+              {screens[k]}
+            </NavLink>
+          </div>
         ))}
       </nav>
       <section className="sp-stack">

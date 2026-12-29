@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Phone, Bell, Trash2 } from 'lucide-react'
+import { MessageCircle, Bell, Trash2 } from 'lucide-react'
 import { api, toast, cache, read, store, useConfig, useData, request } from '../services/http'
 import { Button, Dialog, mutate, stamp } from '../components/ui'
 
@@ -110,7 +110,7 @@ export function Inbox({ id }: { id: string }) {
     </>
   )
 }
-export function Assistant() {
+export function Assistant({ inline = false }: { inline?: boolean }) {
   const [open, show] = useState(false),
     [history, set] = useState<string[]>([]),
     [value, input] = useState(''),
@@ -148,17 +148,12 @@ export function Assistant() {
   }
   return (
     <>
-      <a
-        className="sp-help support"
-        aria-label="WhatsApp support"
-        href={support}
-        target="_blank"
-        rel="noreferrer"
+      <button
+        className={inline ? 'icon-btn' : 'sp-help'}
+        aria-label="Studio assistant"
+        onClick={() => show(true)}
       >
-        <Phone size={19} />
-      </a>
-      <button className="sp-help" aria-label="Studio assistant" onClick={() => show(true)}>
-        <img src="/images/chatbot.svg" width="32" height="32" alt="" />
+        <MessageCircle size={22} />
       </button>
       {open && (
         <Dialog title="Studio assistant" close={() => show(false)}>
@@ -193,15 +188,7 @@ export function Assistant() {
               Send
             </Button>
           </form>
-          <a
-            href={
-              'https://wa.me/' +
-              (config.data?.whatsapp || '917860667199').replace(/\D/g, '') +
-              '?text=Hello%20ShutterPact'
-            }
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href={support} target="_blank" rel="noreferrer">
             Chat on WhatsApp ↗
           </a>
         </Dialog>

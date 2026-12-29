@@ -11,7 +11,7 @@ export function Overview() {
     services = useData<Product[]>('services')
   return (
     <>
-      <div className="sp-grid">
+      <div className="metrics">
         <Link to="/admin/services" className="box">
           Active services<h2>{services.data?.length ?? '—'}</h2>
         </Link>

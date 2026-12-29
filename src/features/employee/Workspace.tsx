@@ -119,7 +119,7 @@ export default function Workspace({ tasksOnly = false }: { tasksOnly?: boolean }
   return tasksOnly ? (
     content
   ) : (
-    <main className="wrap sp-stack">
+    <main className="wrap sp-stack crew">
       <h1>Crew workspace</h1>
       {content}
       <h2>Deliverables</h2>

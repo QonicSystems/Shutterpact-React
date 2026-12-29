@@ -6,7 +6,8 @@ import { isAdmin, isCrew } from '../../shared/contracts'
 import { bootstrap, api, read, store, signOut, invalidate, useIdentity, toast } from '../services/http'
 import { android, native, origin } from '../platform'
 import { Boundary, Button, Toast, Missing, Loading } from '../components/ui'
-import Home from '../features/marketing/Home'
+import { AppShell, useAppMode } from './AppShell'
+import Home, { AppHome } from '../features/marketing/Home'
 import Careers from '../features/careers/Careers'
 import Privacy from '../features/legal/Privacy'
 import Terms from '../features/legal/Terms'
@@ -221,16 +222,6 @@ function useNavigation() {
     void api('visits', 'POST', { path: pathname, visitorId: id }).catch(() => {})
     if (hash) requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView())
     else window.scrollTo({ top: 0, behavior: 'instant' })
-    const io = new IntersectionObserver((entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible')
-          io.unobserve(e.target)
-        }
-      }),
-    )
-    document.querySelectorAll('.animate-in').forEach((el) => io.observe(el))
-    return () => io.disconnect()
   }, [pathname, hash])
   useEffect(() => {
     const wake = () => {
@@ -315,13 +306,14 @@ export default function Root() {
     void bootstrap().catch(() => useIdentity.setState({ loading: false }))
   }, [])
   useNavigation()
+  const app = useAppMode()
   return (
-    <>
-      <Header />
+    <div className={app ? 'app-shell ' + (android ? 'is-android' : 'is-ios') : 'web-shell'}>
+      {app ? <AppShell /> : <Header />}
       <Boundary key={pathname}>
         <Suspense fallback={<Loading />}>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={app ? <AppHome /> : <Home />} />
             <Route path="/services" element={<Catalog />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/careers" element={<Careers />} />
@@ -369,25 +361,27 @@ export default function Root() {
           </Routes>
         </Suspense>
       </Boundary>
-      <footer className="sp-row spread sp-footer">
-        <Link className="brand" to="/">
-          <Brand />
-        </Link>
-        <div className="sp-row">
-          <Install />
-          <Link to="/services">Services</Link>
-          <Link to="/careers">Careers</Link>
-          <Link to="/portfolio">Portfolio</Link>
-          <Link to="/book">Book</Link>
-          <Link to="/terms">Terms</Link>
-          <Link to="/privacy">Privacy</Link>
-          <Link to="/refund">Refund policy</Link>
-          <Link to="/admin/login">Staff</Link>
-        </div>
-      </footer>
-      {!/^\/(admin|employee|payment)/.test(pathname) && <Assistant />}
+      {!app && (
+        <footer className="sp-row spread sp-footer">
+          <Link className="brand" to="/">
+            <Brand />
+          </Link>
+          <div className="sp-row">
+            <Install />
+            <Link to="/services">Services</Link>
+            <Link to="/careers">Careers</Link>
+            <Link to="/portfolio">Portfolio</Link>
+            <Link to="/book">Book</Link>
+            <Link to="/terms">Terms</Link>
+            <Link to="/privacy">Privacy</Link>
+            <Link to="/refund">Refund policy</Link>
+            <Link to="/admin/login">Staff</Link>
+          </div>
+        </footer>
+      )}
+      {!app && !/^\/(admin|employee|payment)/.test(pathname) && <Assistant />}
       <ForcedReset />
       <Toast />
-    </>
+    </div>
   )
 }

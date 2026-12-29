@@ -150,7 +150,8 @@ export default function Auth({ mode }: { mode: 'register' | 'login' | 'admin' | 
     setSent(true)
   }
   return (
-    <main className="wrap">
+    <main className="wrap auth-screen">
+      <img className="print" src="/images/service-portrait.jpg" alt="" />
       <section className="box narrow sp-stack">
         <Brand stacked />
         {admin && <p className="eyebrow">Staff</p>}
