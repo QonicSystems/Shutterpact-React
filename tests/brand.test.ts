@@ -50,3 +50,51 @@ test('Android adaptive layers preserve the symbol and the safe margin at every d
     }
   }
 })
+
+test('native splash artwork leaves the app surface visible around the logo', async () => {
+  const folder = 'ios/App/App/Assets.xcassets/Splash.imageset/'
+  const images: { filename: string; scale: string }[] = JSON.parse(
+    await readFile(folder + 'Contents.json', 'utf8'),
+  ).images
+  for (const { filename, scale } of images) {
+    const { width, height } = await sharp(folder + filename).metadata()
+    expect(width).toBe(640 * parseInt(scale, 10))
+    expect(height).toBe(width)
+    expect(width * height * 4, filename).toBeLessThan(25_000_000)
+  }
+  const layers = [
+    ...images.map((entry) => folder + entry.filename),
+    'android/app/src/main/res/drawable-xxxhdpi/launch_brand.png',
+  ]
+  for (const file of layers) {
+    const alpha = await sharp(file).resize(100, 100).extractChannel('alpha').raw().toBuffer()
+    expect(alpha[0], file).toBe(0)
+    expect(alpha[alpha.length - 1], file).toBe(0)
+    expect(
+      alpha.some((value) => value > 200),
+      file,
+    ).toBe(true)
+  }
+})
+
+test('Android startup uses the stacked ShutterPact logo inside the circular splash mask', async () => {
+  const res = 'android/app/src/main/res/'
+  const theme = await readFile(res + 'values/styles.xml', 'utf8')
+  expect(theme).toMatch(/name="windowSplashScreenAnimatedIcon">\s*@drawable\/splash_icon\s*</)
+  const icon = await readFile(res + 'drawable/splash_icon.xml', 'utf8')
+  expect(icon).toContain('android:drawable="@drawable/launch_brand"')
+  const inset = Number(icon.match(/android:inset="(\d+)%"/)?.[1]) / 100
+  // Android displays a 288 dp canvas with a 192 dp circular safe area.
+  const side = Math.round(288 * (1 - 2 * inset))
+  const alpha = (file: string) => sharp(file).resize(side).extractChannel('alpha').raw().toBuffer()
+  const artwork = await alpha(res + 'drawable-xxxhdpi/launch_brand.png')
+  const stacked = await alpha('public/images/brand-stacked.svg')
+  const difference = artwork.reduce((sum, value, i) => sum + Math.abs(value - stacked[i]), 0)
+  expect(difference / artwork.length).toBeLessThan(3)
+  const center = (side - 1) / 2
+  expect(
+    artwork.some(
+      (value, i) => value > 10 && Math.hypot((i % side) - center, Math.floor(i / side) - center) > 96,
+    ),
+  ).toBe(false)
+})

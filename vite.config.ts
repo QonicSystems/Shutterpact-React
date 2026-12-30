@@ -10,7 +10,7 @@ export default defineConfig({
         // React replaces this on first render, including when restoring an encrypted draft.
         return html.replace(
           '<!--app-->',
-          '<img src="/images/brand-stacked.svg" alt="ShutterPact" style="position:fixed;inset:0;margin:auto;width:45vmin;height:45vmin">',
+          '<div style="position:fixed;inset:0;display:grid;place-items:center;background:#faf8f4"><img src="/images/brand-stacked.svg" alt="ShutterPact" style="width:46.5vmin;height:46.5vmin"></div>',
         )
       },
     },

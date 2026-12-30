@@ -52,7 +52,7 @@ After applying the database migrations, changes to services trigger a PostgreSQL
 
 ## Navigating the studio
 
-The browser home pairs a photography gallery with studio services, the booking process and client reviews. Use the arrows or swipe a photograph to browse the collection. Pick a category, search the catalogue and select up to three services to compare. Open the studio assistant for WhatsApp support.
+The browser home pairs a photography gallery with studio services, the booking process and client reviews. The carousel advances every five seconds on the web, iOS and Android. Use the center control to pause or play, the arrows to step through photos, or swipe on a touch screen. Rotation pauses during interaction and while the page is hidden. With Reduce Motion enabled, the carousel starts paused. Pick a category, search the catalogue and select up to three services to compare. Open the studio assistant for WhatsApp support.
 
 Capacitor and installed standalone browsers use the app layout in `src/app/AppShell.tsx`. Home offers category shortcuts and resumes a draft cart. The navigation bar moves to the side on larger screens and short landscape displays. Bookings becomes Work for studio staff. Profile opens account, team, hiring and policy links. Detail screens have a back control and Android also handles system back. Use the speech bubble for help.
 

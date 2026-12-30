@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import {
   ArrowLeft,
@@ -8,7 +8,8 @@ import {
   CalendarDays,
   Drama,
   Plane,
-  Image,
+  Pause,
+  Play,
   UserRound,
   SlidersHorizontal,
   type LucideIcon,
@@ -26,21 +27,65 @@ const collection = [
   ['service-wedding.jpg', 'Ceremonies', 'WEDDING', 'Wedding ceremony under a floral canopy'],
   ['service-drone.jpg', 'Aerial films', 'DRONE', 'An evening event filmed from above'],
 ]
+const frameDuration = 5000
 function Showcase({ app = false }: { app?: boolean }) {
-  const [index, select] = useState(0)
+  const [{ index, previous, direction }, select] = useState({ index: 0, previous: -1, direction: 1 })
+  const [paused, setPaused] = useState(false)
+  const [interacting, interact] = useState(false)
   const touch = useRef<{ clientX: number; clientY: number } | null>(null)
   const [file, title, category, alt] = collection[index]
   function move(step: number) {
-    select((index + step + collection.length) % collection.length)
+    select((current) => ({
+      index: (current.index + step + collection.length) % collection.length,
+      previous: current.index,
+      direction: step,
+    }))
   }
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setPaused(motion.matches)
+    update()
+    motion.addEventListener('change', update)
+    return () => motion.removeEventListener('change', update)
+  }, [])
+  useEffect(() => {
+    const next = new Image()
+    next.src = '/images/' + collection[(index + 1) % collection.length][0]
+    if (paused || interacting) return
+    let timer: number
+    function schedule() {
+      window.clearTimeout(timer)
+      if (!document.hidden) timer = window.setTimeout(() => move(1), frameDuration)
+    }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', schedule)
+    }
+  }, [index, paused, interacting])
   return (
     <figure
       className="showcase"
       aria-label="Studio photographs"
+      aria-roledescription="carousel"
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') interact(true)
+      }}
+      onPointerLeave={() => interact(false)}
+      onFocus={(e) => {
+        if (e.target.matches(':focus-visible') && !e.target.closest('.frames')) setPaused(true)
+      }}
+      onTouchCancel={() => {
+        touch.current = null
+        interact(false)
+      }}
       onTouchStart={(e) => {
+        interact(true)
         touch.current = e.touches.length === 1 ? e.touches[0] : null
       }}
       onTouchEnd={(e) => {
+        interact(false)
         if (!touch.current) return
         const x = e.changedTouches[0].clientX - touch.current.clientX
         if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(e.changedTouches[0].clientY - touch.current.clientY))
@@ -48,23 +93,51 @@ function Showcase({ app = false }: { app?: boolean }) {
         touch.current = null
       }}
     >
-      <Link to={'/services?category=' + category} className="showcase-photo">
-        <img key={file} className="print" src={'/images/' + file} alt={alt} fetchPriority="high" />
+      <Link to={'/services?category=' + category} className="showcase-photo" data-direction={direction}>
+        {previous >= 0 && (
+          <img
+            key={collection[previous][0]}
+            className="print departing"
+            src={'/images/' + collection[previous][0]}
+            alt=""
+            aria-hidden
+          />
+        )}
+        <img
+          key={file}
+          className={previous < 0 ? 'print' : 'print arriving'}
+          src={'/images/' + file}
+          alt={alt}
+          fetchPriority="high"
+        />
       </Link>
       <figcaption>
-        <Link to={'/services?category=' + category} aria-live="polite">
-          {!app && <small>0{index + 1}</small>}
-          {title} <ArrowUpRight size={16} />
-        </Link>
+        {app ? (
+          <span className="visually-hidden" aria-live={paused || interacting ? 'polite' : 'off'}>
+            {title}, {index + 1} of {collection.length}
+          </span>
+        ) : (
+          <Link to={'/services?category=' + category} aria-live={paused || interacting ? 'polite' : 'off'}>
+            <small>0{index + 1}</small>
+            {title} <ArrowUpRight size={16} />
+          </Link>
+        )}
         <div className="frames">
           <button aria-label="Previous photograph" onClick={() => move(-1)}>
             <ArrowLeft size={19} />
           </button>
-          <span className="exposures" aria-hidden>
-            {collection.map(([key], i) => (
-              <i key={key} className={index === i ? 'current' : ''} />
-            ))}
-          </span>
+          <button
+            className="rotation"
+            aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+            onClick={() => setPaused((value) => !value)}
+          >
+            {paused ? <Play size={15} /> : <Pause size={15} />}
+            <span className="exposures" aria-hidden>
+              {collection.map(([key], i) => (
+                <i key={key} className={index === i ? 'current' : ''} />
+              ))}
+            </span>
+          </button>
           <button aria-label="Next photograph" onClick={() => move(1)}>
             <ArrowRight size={19} />
           </button>
@@ -194,12 +267,7 @@ export function AppHome() {
   return (
     <main className="app-home wrap">
       <div className="app-lead">
-        <div className="sp-row spread">
-          <h1>{user ? 'Hi, ' + user.name.split(' ')[0] : 'Explore'}</h1>
-          <Link className="text-link" to="/portfolio">
-            <Image size={17} /> Portfolio
-          </Link>
-        </div>
+        <h1>{user ? 'Hi, ' + user.name.split(' ')[0] : 'Explore'}</h1>
         <Showcase app />
       </div>
       <div className="app-tools">

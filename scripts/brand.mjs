@@ -55,7 +55,6 @@ const stacked = (width) => place(mark + word, 512, 512, width / 1186, 1024, 1051
 function icon(width, background = '', mono = false) {
   return svg(1024, 1024, background + symbol(512, 512, width, mono))
 }
-const surface = '<rect width="1024" height="1024" fill="#ffffff"/>'
 const ios = 'ios/App/App/Assets.xcassets'
 const res = 'android/app/src/main/res'
 async function png(file, data, width, opaque = false) {
@@ -71,13 +70,11 @@ await writeFile('public/favicon.svg', icon(900, '<rect width="1024" height="1024
 for (const size of [192, 512, 1024]) await png(`public/icon-${size}.png`, icon(666), size, true)
 await png('server/resources/brand/logo.png', horizontal, 924, true)
 await png(ios + '/AppIcon.appiconset/AppIcon-512@2x.png', icon(790), 1024, true)
-for (const suffix of ['', '-1', '-2'])
-  await png(
-    ios + '/Splash.imageset/splash-2732x2732' + suffix + '.png',
-    svg(1024, 1024, surface + stacked(454)),
-    2732,
-    true,
-  )
+// SplashBoard budgets decoded pixels. Keep even the 3x rendition below 25 MB.
+for (const scale of [1, 2, 3]) {
+  const suffix = scale === 1 ? '' : '@' + scale + 'x'
+  await png(ios + '/Splash.imageset/splash' + suffix + '.png', svg(1024, 1024, stacked(454)), 640 * scale)
+}
 
 for (const [density, scale] of Object.entries({ mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 })) {
   const base = `${res}/mipmap-${density}/ic_launcher`

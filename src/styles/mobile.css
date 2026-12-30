@@ -330,14 +330,8 @@
   margin-inline: auto;
 }
 .app-home .showcase figcaption {
+  justify-content: center;
   margin: -3% 0 0;
-}
-.app-home .showcase figcaption a {
-  font-size: 19px;
-  letter-spacing: -0.035em;
-}
-.app-lead .text-link {
-  font-weight: 500;
 }
 .app-home .app-tools {
   margin: 20px 0 28px;
@@ -414,9 +408,6 @@
   .app-home .showcase img {
     aspect-ratio: 1.4;
     max-height: 45svh;
-  }
-  .app-home .showcase figcaption {
-    margin-inline: var(--inset);
   }
   .app-shell .group-cover {
     display: grid;
@@ -522,9 +513,6 @@
     width: 100%;
     margin: auto;
   }
-  .app-home .showcase figcaption {
-    margin-inline: 0;
-  }
   .app-home .showcase img {
     aspect-ratio: 1.3;
   }
@@ -577,12 +565,6 @@
   }
   .app-tabs :is(a, button) {
     min-height: 49px;
-  }
-  .app-home .showcase figcaption a {
-    font-size: 15px;
-  }
-  .app-home .showcase figcaption {
-    flex-wrap: wrap;
   }
   .app-home .suggestions {
     margin-top: 15px;

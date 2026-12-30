@@ -67,16 +67,39 @@
   touch-action: pan-y pinch-zoom;
 }
 .showcase-photo {
-  display: block;
+  display: grid;
+  overflow: hidden;
+  --slide: 16%;
+}
+.showcase-photo[data-direction='-1'] {
+  --slide: -16%;
 }
 .showcase-photo img {
   aspect-ratio: 1.19;
   object-position: center 71%;
-  animation: appear 0.42s ease-out;
+  grid-area: 1/1;
 }
-@keyframes appear {
+.showcase-photo .arriving {
+  animation: slide-in 0.58s ease-out;
+}
+.showcase-photo .departing {
+  opacity: 0;
+  animation: slide-out 0.58s ease-out;
+  pointer-events: none;
+}
+@keyframes slide-in {
   from {
-    opacity: 0.4;
+    opacity: 0;
+    transform: translateX(var(--slide));
+  }
+}
+@keyframes slide-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--slide)));
   }
 }
 .showcase figcaption,
@@ -117,6 +140,15 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
+}
+.frames .rotation {
+  width: auto;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 6px;
 }
 .exposures {
   gap: 4px;
@@ -548,7 +580,7 @@
     aspect-ratio: 1.23;
   }
   .showcase figcaption {
-    margin: -2% 6% 0;
+    margin: -2% 60px 0 6%;
   }
   .numbers {
     grid-template-columns: 1fr 1fr;
@@ -717,5 +749,26 @@
   }
   .web-shell .compare-bar .btn {
     padding-inline: 10px;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 960px) {
+  .web-shell .showcase figcaption {
+    margin-inline: 4% 10%;
+  }
+}
+@media (max-width: 435px) {
+  .web-shell .showcase figcaption small {
+    display: none;
+  }
+  .web-shell .showcase figcaption {
+    margin-left: 12px;
+  }
+  .web-shell .frames .rotation {
+    gap: 4px;
+    padding: 0 2px;
+  }
+  .web-shell .exposures i {
+    width: 5px;
   }
 }
