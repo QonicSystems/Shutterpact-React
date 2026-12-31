@@ -352,27 +352,25 @@ button:active {
   --edge: linear-gradient(
     to right,
     transparent,
-    rgba(0, 0, 0, 0.15) 4%,
-    rgba(0, 0, 0, 0.76) 12%,
-    black 21%,
-    black 79%,
-    rgba(0, 0, 0, 0.76) 88%,
-    rgba(0, 0, 0, 0.15) 96%,
+    rgba(0, 0, 0, 0.35) 3%,
+    rgba(0, 0, 0, 0.9) 8%,
+    black 13%,
+    black 87%,
+    rgba(0, 0, 0, 0.9) 92%,
+    rgba(0, 0, 0, 0.35) 97%,
     transparent
   );
   mask-image:
     var(--edge),
     linear-gradient(
       transparent,
-      rgba(0, 0, 0, 0.18) 4%,
-      rgba(0, 0, 0, 0.85) 12%,
-      black 19%,
-      black 79%,
-      rgba(0, 0, 0, 0.75) 89%,
-      rgba(0, 0, 0, 0.13) 97%,
+      rgba(0, 0, 0, 0.4) 3%,
+      black 11%,
+      black 89%,
+      rgba(0, 0, 0, 0.4) 97%,
       transparent
     ),
-    radial-gradient(ellipse 61% 66%, black 55%, #0009 78%, transparent);
+    radial-gradient(ellipse 66% 70%, black 63%, #000a 83%, transparent);
   mask-composite: intersect;
   object-fit: cover;
   width: 100%;
@@ -386,7 +384,8 @@ button:active {
 }
 .sp-row > .sp-photo {
   width: 94px;
-  height: 86px;
+  height: auto;
+  aspect-ratio: 1.5;
 }
 .photo-fallback {
   display: grid;

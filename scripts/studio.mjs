@@ -78,6 +78,7 @@ const blank = Object.fromEntries(
 const env = {
   ...process.env,
   ...blank,
+  GOOGLE_PHOTO_SERVICE_ACCOUNT_FILE: local ? process.env.GOOGLE_PHOTO_SERVICE_ACCOUNT_FILE || '' : '',
   HOST: '127.0.0.1',
   WEB_HOST: '127.0.0.1',
   WEB_PORT: String(web),

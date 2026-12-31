@@ -9,7 +9,7 @@
       "price": "25000.00",
       "duration_hours": 8,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/udaipur.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -22,7 +22,7 @@
       "price": "18000.00",
       "duration_hours": 8,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/mandap.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -35,7 +35,7 @@
       "price": "40000.00",
       "duration_hours": 10,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/studio/cinema.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -48,7 +48,7 @@
       "price": "15000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/manali.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -61,7 +61,7 @@
       "price": "15000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/after.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -74,7 +74,7 @@
       "price": "75000.00",
       "duration_hours": 12,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/coast.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -87,7 +87,7 @@
       "price": "12000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-drone.jpg",
+      "image_url": "/images/drone/jaipur.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -100,7 +100,7 @@
       "price": "10000.00",
       "duration_hours": 2,
       "active": true,
-      "image_url": "/images/service-portrait.jpg",
+      "image_url": "/images/weddings/kolkata.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -113,7 +113,7 @@
       "price": "10000.00",
       "duration_hours": 2,
       "active": true,
-      "image_url": "/images/service-portrait.jpg",
+      "image_url": "/images/portraits/groom.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -126,7 +126,7 @@
       "price": "12000.00",
       "duration_hours": 2,
       "active": true,
-      "image_url": "/images/service-portrait.jpg",
+      "image_url": "/images/portraits/couple.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -139,7 +139,7 @@
       "price": "18000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/goa.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -152,7 +152,7 @@
       "price": "16000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/rings.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -165,7 +165,7 @@
       "price": "14000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/haldi.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -178,7 +178,7 @@
       "price": "14000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/mehendi.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -191,7 +191,7 @@
       "price": "22000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/events/sangeet.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -204,7 +204,7 @@
       "price": "12000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/baraat.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -217,7 +217,7 @@
       "price": "20000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-wedding.jpg",
+      "image_url": "/images/weddings/reception.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -230,7 +230,7 @@
       "price": "10000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/weddings/teaser.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -243,7 +243,7 @@
       "price": "20000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/weddings/highlights.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -256,7 +256,7 @@
       "price": "35000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/weddings/documentary.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -269,7 +269,7 @@
       "price": "30000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/studio/sameday.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -282,7 +282,7 @@
       "price": "25000.00",
       "duration_hours": 6,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/weddings/livestream.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -295,7 +295,7 @@
       "price": "8000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-editing.jpg",
+      "image_url": "/images/studio/album.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -308,7 +308,7 @@
       "price": "18000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-editing.jpg",
+      "image_url": "/images/studio/prints.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -321,7 +321,7 @@
       "price": "8000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/portraits/birthday.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -334,7 +334,7 @@
       "price": "9000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/anniversary.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -347,7 +347,7 @@
       "price": "10000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/baby-shower.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -360,7 +360,7 @@
       "price": "9000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/naming.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -373,7 +373,7 @@
       "price": "9000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/housewarming.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -386,7 +386,7 @@
       "price": "10000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/garden.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -399,7 +399,7 @@
       "price": "12000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/prayer.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -412,7 +412,7 @@
       "price": "14000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/festival.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -425,7 +425,7 @@
       "price": "15000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/graduation.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -438,7 +438,7 @@
       "price": "15000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/concert.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -451,7 +451,7 @@
       "price": "14000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/dance.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -464,7 +464,7 @@
       "price": "18000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/awards.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -477,7 +477,7 @@
       "price": "12000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/events/exhibition.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -490,7 +490,7 @@
       "price": "20000.00",
       "duration_hours": 5,
       "active": true,
-      "image_url": "/images/service-cinema.jpg",
+      "image_url": "/images/portraits/fashion.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -503,7 +503,7 @@
       "price": "12000.00",
       "duration_hours": 2,
       "active": true,
-      "image_url": "/images/service-portrait.jpg",
+      "image_url": "/images/portraits/maternity.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -516,7 +516,7 @@
       "price": "10000.00",
       "duration_hours": 2,
       "active": true,
-      "image_url": "/images/service-portrait.jpg",
+      "image_url": "/images/portraits/newborn.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -529,7 +529,7 @@
       "price": "8000.00",
       "duration_hours": 2,
       "active": true,
-      "image_url": "/images/service-portrait.jpg",
+      "image_url": "/images/portraits/children.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -542,7 +542,7 @@
       "price": "8000.00",
       "duration_hours": 2,
       "active": true,
-      "image_url": "/images/service-portrait.jpg",
+      "image_url": "/images/portraits/family.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -555,7 +555,7 @@
       "price": "10000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-drone.jpg",
+      "image_url": "/images/drone/kerala.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -568,7 +568,7 @@
       "price": "15000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-drone.jpg",
+      "image_url": "/images/drone/pilot.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -581,7 +581,7 @@
       "price": "16000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-drone.jpg",
+      "image_url": "/images/drone/festival.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -594,7 +594,7 @@
       "price": "12000.00",
       "duration_hours": 3,
       "active": true,
-      "image_url": "/images/service-drone.jpg",
+      "image_url": "/images/drone/estate.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -607,7 +607,7 @@
       "price": "18000.00",
       "duration_hours": 4,
       "active": true,
-      "image_url": "/images/service-drone.jpg",
+      "image_url": "/images/drone/resort.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -620,7 +620,7 @@
       "price": "3000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-editing.jpg",
+      "image_url": "/images/studio/retouch.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -633,7 +633,7 @@
       "price": "5000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-editing.jpg",
+      "image_url": "/images/studio/grading.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -646,7 +646,7 @@
       "price": "10000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-editing.jpg",
+      "image_url": "/images/studio/editing.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -659,7 +659,7 @@
       "price": "12000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-editing.jpg",
+      "image_url": "/images/studio/film.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -672,7 +672,7 @@
       "price": "8000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-editing.jpg",
+      "image_url": "/images/studio/book.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     },
@@ -685,7 +685,7 @@
       "price": "5000.00",
       "duration_hours": null,
       "active": true,
-      "image_url": "/images/service-editing.jpg",
+      "image_url": "/images/studio/reels.webp",
       "created_at": "2026-12-28T18:25:33.252Z",
       "daily_capacity": null
     }
@@ -756,7 +756,7 @@
     {
       "id": "27c60e8f-18d6-43a7-8556-21db3673f54b",
       "client_name": "Aarav & Priya Sharma",
-      "client_photo_url": "https://images.unsplash.com/photo-1542740348-39501cd6e2b4?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Photography",
       "rating": 5,
       "location": "Mumbai, MH",
@@ -770,7 +770,7 @@
     {
       "id": "69b28b94-02a2-4793-831a-f33451cd6415",
       "client_name": "Rohit & Anjali Verma",
-      "client_photo_url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200",
+      "client_photo_url": null,
       "service_taken": "Traditional Wedding Coverage",
       "rating": 5,
       "location": "Jaipur, RJ",
@@ -784,7 +784,7 @@
     {
       "id": "528bfd3a-43eb-462d-9f09-3a37b7b79d9e",
       "client_name": "Vikram & Sneha Reddy",
-      "client_photo_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200",
+      "client_photo_url": null,
       "service_taken": "Destination Wedding",
       "rating": 5,
       "location": "Udaipur, RJ",
@@ -798,7 +798,7 @@
     {
       "id": "118b26d1-7ac6-4c7b-9b60-98b6c02df38b",
       "client_name": "Karan & Meera Iyer",
-      "client_photo_url": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200",
+      "client_photo_url": null,
       "service_taken": "Full Day Wedding",
       "rating": 5,
       "location": "Bengaluru, KA",
@@ -812,7 +812,7 @@
     {
       "id": "ab086584-d3ef-4fab-9c56-85f67d3c56cf",
       "client_name": "Aditya & Riya Kapoor",
-      "client_photo_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Photography + Cinema",
       "rating": 5,
       "location": "Delhi, DL",
@@ -826,7 +826,7 @@
     {
       "id": "32739ff1-dabb-449a-9570-0b77d22e5a09",
       "client_name": "Siddharth & Tara Joshi",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Sangeet + Reception",
       "rating": 5,
       "location": "Pune, MH",
@@ -840,7 +840,7 @@
     {
       "id": "e9df8bb8-5bfa-4a98-9547-9911728b73b9",
       "client_name": "Rahul & Neha Bansal",
-      "client_photo_url": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Coverage",
       "rating": 5,
       "location": "Chandigarh, CH",
@@ -854,7 +854,7 @@
     {
       "id": "bfaf01d1-2963-44a0-9b6e-93c3f6a29933",
       "client_name": "Manish & Pooja Singh",
-      "client_photo_url": "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=200",
+      "client_photo_url": null,
       "service_taken": "Royal Wedding Package",
       "rating": 5,
       "location": "Lucknow, UP",
@@ -868,7 +868,7 @@
     {
       "id": "3a972cf1-64d6-4ceb-8c77-dfe202922ffc",
       "client_name": "Arjun & Kavya Nair",
-      "client_photo_url": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Photography",
       "rating": 4,
       "location": "Kochi, KL",
@@ -882,7 +882,7 @@
     {
       "id": "16197132-3f81-4030-9c04-8e9d24d2c601",
       "client_name": "Tanmay & Ishita Ghosh",
-      "client_photo_url": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding + Pre-Wedding",
       "rating": 5,
       "location": "Kolkata, WB",
@@ -896,7 +896,7 @@
     {
       "id": "7b330834-741f-4628-a399-cce652c9ab8b",
       "client_name": "Ravi & Smita Patel",
-      "client_photo_url": "https://images.unsplash.com/photo-1546961342-1d51b3f1b59a?w=200",
+      "client_photo_url": null,
       "service_taken": "Gujarati Wedding Package",
       "rating": 5,
       "location": "Ahmedabad, GJ",
@@ -910,7 +910,7 @@
     {
       "id": "5da1771c-5fd6-40b2-8dd2-d541fb64af44",
       "client_name": "Nikhil & Divya Rao",
-      "client_photo_url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Cinematography",
       "rating": 5,
       "location": "Hyderabad, TS",
@@ -924,7 +924,7 @@
     {
       "id": "ba9130f7-1b0b-4860-90e8-942c0cbbcd92",
       "client_name": "Pranav & Sakshi Mehta",
-      "client_photo_url": "https://images.unsplash.com/photo-1521119989659-a83eee488004?w=200",
+      "client_photo_url": null,
       "service_taken": "Court Marriage + Reception",
       "rating": 5,
       "location": "Indore, MP",
@@ -938,7 +938,7 @@
     {
       "id": "9aaa6e95-7765-4a9f-b8c6-f37fd7ac2ff8",
       "client_name": "Aryan & Nikita Khanna",
-      "client_photo_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Photography",
       "rating": 5,
       "location": "Gurgaon, HR",
@@ -952,7 +952,7 @@
     {
       "id": "86018bff-e71f-4027-9e00-f9837e359698",
       "client_name": "Suraj & Pallavi Deshmukh",
-      "client_photo_url": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200",
+      "client_photo_url": null,
       "service_taken": "Premium Wedding Package",
       "rating": 5,
       "location": "Nashik, MH",
@@ -966,7 +966,7 @@
     {
       "id": "719599ed-1109-4c3a-b881-2c1dd3c18a9c",
       "client_name": "Anand Krishnan",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Corporate Annual Day",
       "rating": 5,
       "location": "Bengaluru, KA",
@@ -980,7 +980,7 @@
     {
       "id": "54b7cade-749c-48e4-a32b-92f2628e84d5",
       "client_name": "Sneha Iyer",
-      "client_photo_url": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=200",
+      "client_photo_url": null,
       "service_taken": "Product Launch",
       "rating": 5,
       "location": "Mumbai, MH",
@@ -994,7 +994,7 @@
     {
       "id": "b8a003a5-9be8-4854-ab58-033c1eaf88b1",
       "client_name": "Dr. Rajiv Menon",
-      "client_photo_url": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200",
+      "client_photo_url": null,
       "service_taken": "Medical Conference",
       "rating": 5,
       "location": "Chennai, TN",
@@ -1008,7 +1008,7 @@
     {
       "id": "a51afb59-302e-4269-b85d-45f94a43deb9",
       "client_name": "Priyanka Saxena",
-      "client_photo_url": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200",
+      "client_photo_url": null,
       "service_taken": "Birthday Party",
       "rating": 5,
       "location": "Noida, UP",
@@ -1022,7 +1022,7 @@
     {
       "id": "1d8f475c-f8a6-47a7-88f2-d5be4841b8fe",
       "client_name": "Vivek Choudhary",
-      "client_photo_url": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200",
+      "client_photo_url": null,
       "service_taken": "Anniversary Party",
       "rating": 4,
       "location": "Jaipur, RJ",
@@ -1036,7 +1036,7 @@
     {
       "id": "ed45dfdc-96c5-4c45-84b5-1de5ba9e1d90",
       "client_name": "Ashwin Sharma",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Award Ceremony",
       "rating": 5,
       "location": "Delhi, DL",
@@ -1050,7 +1050,7 @@
     {
       "id": "661322c2-e735-4c55-8acc-7b01f9487c79",
       "client_name": "Megha Bhatia",
-      "client_photo_url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200",
+      "client_photo_url": null,
       "service_taken": "Engagement Party",
       "rating": 5,
       "location": "Pune, MH",
@@ -1064,7 +1064,7 @@
     {
       "id": "0928e573-95ea-4d81-b933-d8162893c66f",
       "client_name": "Rohan Gupta",
-      "client_photo_url": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=200",
+      "client_photo_url": null,
       "service_taken": "Startup Demo Day",
       "rating": 5,
       "location": "Bengaluru, KA",
@@ -1078,7 +1078,7 @@
     {
       "id": "0a02eb17-ea6e-4b31-b337-46790edf84ce",
       "client_name": "Lavanya Pillai",
-      "client_photo_url": "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=200",
+      "client_photo_url": null,
       "service_taken": "Cultural Festival",
       "rating": 5,
       "location": "Kochi, KL",
@@ -1092,7 +1092,7 @@
     {
       "id": "70a1c651-24b1-49ef-8728-a7767b2bd1f2",
       "client_name": "Karthik Reddy",
-      "client_photo_url": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200",
+      "client_photo_url": null,
       "service_taken": "House Warming",
       "rating": 5,
       "location": "Hyderabad, TS",
@@ -1106,7 +1106,7 @@
     {
       "id": "b37b45fe-c557-4af5-a2cc-fdb1b0b5ad7e",
       "client_name": "Neelam Verma",
-      "client_photo_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+      "client_photo_url": null,
       "service_taken": "Fashion Show",
       "rating": 5,
       "location": "Mumbai, MH",
@@ -1120,7 +1120,7 @@
     {
       "id": "9cec460b-96c7-47de-8ad3-fce806be0199",
       "client_name": "Sanjay Khurana",
-      "client_photo_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200",
+      "client_photo_url": null,
       "service_taken": "Charity Gala",
       "rating": 5,
       "location": "Delhi, DL",
@@ -1134,7 +1134,7 @@
     {
       "id": "1d25e5ab-8fad-46a6-aa79-1bd04106d21c",
       "client_name": "Tanya Mehta",
-      "client_photo_url": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200",
+      "client_photo_url": null,
       "service_taken": "Bachelorette Party",
       "rating": 5,
       "location": "Goa, GA",
@@ -1148,7 +1148,7 @@
     {
       "id": "50867d35-76f4-4655-bd0b-8779329955f1",
       "client_name": "Harshit Jain",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "College Fest",
       "rating": 4,
       "location": "Indore, MP",
@@ -1162,7 +1162,7 @@
     {
       "id": "7bf384ff-cf64-465d-9035-34d587a3296d",
       "client_name": "Ritika Sinha",
-      "client_photo_url": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=200",
+      "client_photo_url": null,
       "service_taken": "Retirement Party",
       "rating": 5,
       "location": "Kolkata, WB",
@@ -1176,7 +1176,7 @@
     {
       "id": "51a5bc14-2421-438c-a069-041b14d26c4b",
       "client_name": "Anika Desai",
-      "client_photo_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200",
+      "client_photo_url": null,
       "service_taken": "Maternity Shoot",
       "rating": 5,
       "location": "Mumbai, MH",
@@ -1190,7 +1190,7 @@
     {
       "id": "bbad859e-e0fd-4eb0-8a04-04e744c12e23",
       "client_name": "Rishabh Malhotra",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Corporate Headshots",
       "rating": 5,
       "location": "Gurgaon, HR",
@@ -1204,7 +1204,7 @@
     {
       "id": "47e2b364-6ecd-4837-a4bf-7c4ccd20c62f",
       "client_name": "Sania Khan",
-      "client_photo_url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200",
+      "client_photo_url": null,
       "service_taken": "Newborn Shoot",
       "rating": 5,
       "location": "Delhi, DL",
@@ -1218,7 +1218,7 @@
     {
       "id": "2d9058c5-35ae-43cd-aa2b-ee56a04e386a",
       "client_name": "Devansh Tiwari",
-      "client_photo_url": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200",
+      "client_photo_url": null,
       "service_taken": "Couple Portraits",
       "rating": 5,
       "location": "Bengaluru, KA",
@@ -1232,7 +1232,7 @@
     {
       "id": "139ed214-e972-4bcc-aa5b-269f0a33eb4d",
       "client_name": "Pooja Aggarwal",
-      "client_photo_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+      "client_photo_url": null,
       "service_taken": "Solo Portrait Session",
       "rating": 5,
       "location": "Chandigarh, CH",
@@ -1246,7 +1246,7 @@
     {
       "id": "e4c3e662-55af-4152-849f-5e83e96ccede",
       "client_name": "Aakash Bhatt",
-      "client_photo_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200",
+      "client_photo_url": null,
       "service_taken": "Family Portrait",
       "rating": 5,
       "location": "Pune, MH",
@@ -1260,7 +1260,7 @@
     {
       "id": "3292f37e-98d5-4cf1-a8d3-7b38226132f2",
       "client_name": "Ishaan Roy",
-      "client_photo_url": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=200",
+      "client_photo_url": null,
       "service_taken": "Actor Headshots",
       "rating": 5,
       "location": "Mumbai, MH",
@@ -1274,7 +1274,7 @@
     {
       "id": "e9077c72-2d91-4dce-b965-cf89fa1e279d",
       "client_name": "Mehak Kapoor",
-      "client_photo_url": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200",
+      "client_photo_url": null,
       "service_taken": "Birthday Portrait",
       "rating": 4,
       "location": "Noida, UP",
@@ -1288,7 +1288,7 @@
     {
       "id": "1e7b7fee-8814-456c-a974-96adc06880d8",
       "client_name": "Yash Pandey",
-      "client_photo_url": "https://images.unsplash.com/photo-1542740348-39501cd6e2b4?w=200",
+      "client_photo_url": null,
       "service_taken": "Graduation Portrait",
       "rating": 5,
       "location": "Kanpur, UP",
@@ -1302,7 +1302,7 @@
     {
       "id": "5b23b1e0-a727-49c2-ba3c-47936c9528e7",
       "client_name": "Niharika Sen",
-      "client_photo_url": "https://images.unsplash.com/photo-1521119989659-a83eee488004?w=200",
+      "client_photo_url": null,
       "service_taken": "Pre-Wedding Solo",
       "rating": 5,
       "location": "Kolkata, WB",
@@ -1316,7 +1316,7 @@
     {
       "id": "34f0d768-a86d-4a62-a5d6-7aa8138388dc",
       "client_name": "Aman Tandon",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Personal Branding Shoot",
       "rating": 5,
       "location": "Bengaluru, KA",
@@ -1330,7 +1330,7 @@
     {
       "id": "7e5d24d5-fc28-4955-bba4-ad307e35e2d8",
       "client_name": "Saanvi Kulkarni",
-      "client_photo_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=200",
+      "client_photo_url": null,
       "service_taken": "Pet Portrait",
       "rating": 5,
       "location": "Nashik, MH",
@@ -1344,7 +1344,7 @@
     {
       "id": "fd8ff334-dae7-4174-b476-19fcd59699de",
       "client_name": "Kabir Joshi",
-      "client_photo_url": "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=200",
+      "client_photo_url": null,
       "service_taken": "Musician Portrait",
       "rating": 5,
       "location": "Goa, GA",
@@ -1358,7 +1358,7 @@
     {
       "id": "88375d66-dccb-4520-8996-2a463defdae8",
       "client_name": "Trisha Banerjee",
-      "client_photo_url": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200",
+      "client_photo_url": null,
       "service_taken": "Family with Newborn",
       "rating": 5,
       "location": "Howrah, WB",
@@ -1372,7 +1372,7 @@
     {
       "id": "13b3a8b0-41dd-4d51-8688-fb57c9b6ee71",
       "client_name": "Mohit Saluja",
-      "client_photo_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200",
+      "client_photo_url": null,
       "service_taken": "LinkedIn Profile Shoot",
       "rating": 5,
       "location": "Delhi, DL",
@@ -1386,7 +1386,7 @@
     {
       "id": "31152a99-109d-4533-a7fe-3af9094139d5",
       "client_name": "Aniket Rao",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Drone Coverage",
       "rating": 5,
       "location": "Udaipur, RJ",
@@ -1400,7 +1400,7 @@
     {
       "id": "852970f6-ab01-4975-b7fc-e9c536d46ebf",
       "client_name": "Bhavna Saxena",
-      "client_photo_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+      "client_photo_url": null,
       "service_taken": "Resort Property Drone",
       "rating": 5,
       "location": "Coorg, KA",
@@ -1414,7 +1414,7 @@
     {
       "id": "085fbe5d-bf05-4ecb-8127-bf3d455b7f4b",
       "client_name": "Ravi Shankar",
-      "client_photo_url": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=200",
+      "client_photo_url": null,
       "service_taken": "Real Estate Drone",
       "rating": 5,
       "location": "Hyderabad, TS",
@@ -1428,7 +1428,7 @@
     {
       "id": "6f596103-c59e-4e75-be37-fb258e171788",
       "client_name": "Sneha Bansal",
-      "client_photo_url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200",
+      "client_photo_url": null,
       "service_taken": "Destination Wedding Drone",
       "rating": 5,
       "location": "Goa, GA",
@@ -1442,7 +1442,7 @@
     {
       "id": "a79c8bfe-184a-4219-9a97-ac34a0e057d2",
       "client_name": "Karan Wadhwa",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Corporate Campus Drone",
       "rating": 5,
       "location": "Bengaluru, KA",
@@ -1456,7 +1456,7 @@
     {
       "id": "d9715bbe-d1cb-4ae5-9b36-a9278ae78967",
       "client_name": "Tara Iyer",
-      "client_photo_url": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200",
+      "client_photo_url": null,
       "service_taken": "Hill Station Pre-Wedding",
       "rating": 5,
       "location": "Manali, HP",
@@ -1470,7 +1470,7 @@
     {
       "id": "8e3ec361-0e61-480d-a969-4bb6724a6352",
       "client_name": "Manav Goyal",
-      "client_photo_url": "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=200",
+      "client_photo_url": null,
       "service_taken": "Farm Land Survey",
       "rating": 5,
       "location": "Indore, MP",
@@ -1484,7 +1484,7 @@
     {
       "id": "bb71f69a-6246-4ecb-8bdf-5a9d95c93066",
       "client_name": "Pranavi Shetty",
-      "client_photo_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200",
+      "client_photo_url": null,
       "service_taken": "Hotel Brand Film",
       "rating": 5,
       "location": "Mangaluru, KA",
@@ -1498,7 +1498,7 @@
     {
       "id": "bca4805f-c62f-441a-80d0-73993081d650",
       "client_name": "Aryan Mishra",
-      "client_photo_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Reveal Drone",
       "rating": 5,
       "location": "Lucknow, UP",
@@ -1512,7 +1512,7 @@
     {
       "id": "815865d8-12bf-4372-85db-7728f49ffb2a",
       "client_name": "Diya Mehrotra",
-      "client_photo_url": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200",
+      "client_photo_url": null,
       "service_taken": "Adventure Sports Drone",
       "rating": 5,
       "location": "Rishikesh, UK",
@@ -1526,7 +1526,7 @@
     {
       "id": "d38806de-a937-44e8-ac76-0eaad4d72876",
       "client_name": "Vivaan Nanda",
-      "client_photo_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=200",
+      "client_photo_url": null,
       "service_taken": "Construction Site Progress",
       "rating": 4,
       "location": "Pune, MH",
@@ -1540,7 +1540,7 @@
     {
       "id": "9d806b85-c1f5-4d5a-a8f3-699972334683",
       "client_name": "Kiara Lamba",
-      "client_photo_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+      "client_photo_url": null,
       "service_taken": "Vineyard Brand Video",
       "rating": 5,
       "location": "Nashik, MH",
@@ -1554,7 +1554,7 @@
     {
       "id": "933661c9-6591-49af-a7f4-19cb7681d294",
       "client_name": "Reyansh Sodhi",
-      "client_photo_url": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=200",
+      "client_photo_url": null,
       "service_taken": "Marathon Coverage",
       "rating": 5,
       "location": "Delhi, DL",
@@ -1568,7 +1568,7 @@
     {
       "id": "fcd8ea18-8b75-4bc4-b105-2c7b4838b9fb",
       "client_name": "Aanya Bose",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Beach Wedding Drone",
       "rating": 5,
       "location": "Pondicherry, PY",
@@ -1582,7 +1582,7 @@
     {
       "id": "f707f48a-7ec9-41ac-a849-3bceefda8624",
       "client_name": "Veer Khatri",
-      "client_photo_url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200",
+      "client_photo_url": null,
       "service_taken": "Architectural Drone Tour",
       "rating": 5,
       "location": "Chandigarh, CH",
@@ -1596,7 +1596,7 @@
     {
       "id": "62d1f7be-1f95-4a1d-b6d9-78912398b1a4",
       "client_name": "Ayushi Sehgal",
-      "client_photo_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Film Edit",
       "rating": 5,
       "location": "Mumbai, MH",
@@ -1610,7 +1610,7 @@
     {
       "id": "6d315fdb-55f2-4ee3-8881-460536e508a7",
       "client_name": "Kartikey Pandey",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Photo Album Design",
       "rating": 5,
       "location": "Lucknow, UP",
@@ -1624,7 +1624,7 @@
     {
       "id": "34d31cba-b5c5-4940-b61d-35b2e89d58bf",
       "client_name": "Mahima Vohra",
-      "client_photo_url": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200",
+      "client_photo_url": null,
       "service_taken": "Color Grading",
       "rating": 5,
       "location": "Delhi, DL",
@@ -1638,7 +1638,7 @@
     {
       "id": "31dcfecb-3632-42b2-88fd-2c39e3ada14b",
       "client_name": "Rohit Krishnan",
-      "client_photo_url": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=200",
+      "client_photo_url": null,
       "service_taken": "Highlight Reel",
       "rating": 5,
       "location": "Chennai, TN",
@@ -1652,7 +1652,7 @@
     {
       "id": "80ab54ad-f00f-40c1-922b-f60f3d6a7537",
       "client_name": "Nidhi Bhandari",
-      "client_photo_url": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200",
+      "client_photo_url": null,
       "service_taken": "Same-Day Edit",
       "rating": 5,
       "location": "Jaipur, RJ",
@@ -1666,7 +1666,7 @@
     {
       "id": "c557cb64-918e-4b34-a5c6-1a6c412c7212",
       "client_name": "Tanvi Chowdhury",
-      "client_photo_url": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200",
+      "client_photo_url": null,
       "service_taken": "Photo Retouching",
       "rating": 4,
       "location": "Kolkata, WB",
@@ -1680,7 +1680,7 @@
     {
       "id": "2eabe719-c5bd-4f03-8a91-543df6fd2ae5",
       "client_name": "Akshay Pillai",
-      "client_photo_url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200",
+      "client_photo_url": null,
       "service_taken": "Trailer Edit",
       "rating": 5,
       "location": "Kochi, KL",
@@ -1694,7 +1694,7 @@
     {
       "id": "c68cf9ed-f8aa-4cf8-bd09-02f0b851a24e",
       "client_name": "Snigdha Acharya",
-      "client_photo_url": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200",
+      "client_photo_url": null,
       "service_taken": "Slideshow Video",
       "rating": 5,
       "location": "Bhubaneswar, OD",
@@ -1708,7 +1708,7 @@
     {
       "id": "ee20c6d6-d4d9-49b8-bac3-ddf8cbf37a50",
       "client_name": "Rudra Banerjee",
-      "client_photo_url": "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=200",
+      "client_photo_url": null,
       "service_taken": "Audio Mixing",
       "rating": 5,
       "location": "Howrah, WB",
@@ -1722,7 +1722,7 @@
     {
       "id": "d4650159-a3c5-4d57-b3d6-f386aa9ff442",
       "client_name": "Anvi Salunkhe",
-      "client_photo_url": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=200",
+      "client_photo_url": null,
       "service_taken": "Album Layout",
       "rating": 5,
       "location": "Pune, MH",
@@ -1736,7 +1736,7 @@
     {
       "id": "49b6fde5-cc0e-4d92-a84f-4cde265aad18",
       "client_name": "Ojas Mathur",
-      "client_photo_url": "https://images.unsplash.com/photo-1521119989659-a83eee488004?w=200",
+      "client_photo_url": null,
       "service_taken": "Documentary Edit",
       "rating": 5,
       "location": "Indore, MP",
@@ -1750,7 +1750,7 @@
     {
       "id": "89dd2fe6-6b84-4d2d-9f25-49c131c258b4",
       "client_name": "Ila Suri",
-      "client_photo_url": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+      "client_photo_url": null,
       "service_taken": "Photo Edit Package",
       "rating": 5,
       "location": "Gurgaon, HR",
@@ -1764,7 +1764,7 @@
     {
       "id": "218418dc-d69e-4824-a136-a0f51687e38c",
       "client_name": "Shaurya Bose",
-      "client_photo_url": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+      "client_photo_url": null,
       "service_taken": "Cinematic Edit",
       "rating": 5,
       "location": "Kolkata, WB",
@@ -1778,7 +1778,7 @@
     {
       "id": "c8f4adac-b7dc-44a6-9049-dfcaa707af91",
       "client_name": "Aadhya Chowdhary",
-      "client_photo_url": "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=200",
+      "client_photo_url": null,
       "service_taken": "Wedding Reel Edit",
       "rating": 5,
       "location": "Hyderabad, TS",
@@ -1792,7 +1792,7 @@
     {
       "id": "85d64095-9dcf-4de2-b065-ace7f7305e53",
       "client_name": "Hardik Vyas",
-      "client_photo_url": "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200",
+      "client_photo_url": null,
       "service_taken": "Photo Restoration",
       "rating": 5,
       "location": "Ahmedabad, GJ",
@@ -1809,7 +1809,7 @@
       "id": "52c3a9d2-bcdf-4ce8-8acd-3b5bffb3075f",
       "title": "Royal Rajputana Wedding",
       "client_name": "Aarav & Priya Sharma",
-      "cover_image_url": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
+      "cover_image_url": "/images/weddings/udaipur.webp",
       "location": "Udaipur, Rajasthan",
       "services_provided": "Wedding Photography, Cinematography, Drone",
       "completion_status": "COMPLETED",
@@ -1826,7 +1826,7 @@
       "id": "451c9ad2-94e1-470b-b642-fbc2959545dd",
       "title": "Mountain Pre-Wedding in Manali",
       "client_name": "Karan & Meera",
-      "cover_image_url": "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800",
+      "cover_image_url": "/images/weddings/manali.webp",
       "location": "Manali, Himachal Pradesh",
       "services_provided": "Pre-Wedding Shoot, Drone, Editing",
       "completion_status": "COMPLETED",
@@ -1843,7 +1843,7 @@
       "id": "9455e484-4489-4706-a720-b6c3b6ca7a08",
       "title": "Beachside Engagement at Goa",
       "client_name": "Rohit & Anjali",
-      "cover_image_url": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800",
+      "cover_image_url": "/images/weddings/goa.webp",
       "location": "Goa, India",
       "services_provided": "Engagement Shoot, Portrait Session",
       "completion_status": "COMPLETED",
@@ -1860,7 +1860,7 @@
       "id": "6f1c2399-db23-4be6-9b3b-3a8575be09f3",
       "title": "Cinematic Sangeet Night",
       "client_name": "Vikram & Sneha Reddy",
-      "cover_image_url": "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=800",
+      "cover_image_url": "/images/events/sangeet.webp",
       "location": "Hyderabad, Telangana",
       "services_provided": "Cinematography, Live Edit, Sound Design",
       "completion_status": "COMPLETED",
@@ -1877,7 +1877,7 @@
       "id": "8ca6ec27-b66a-4f71-9ea8-915e60fcc5df",
       "title": "Aerial Wedding Spectacle",
       "client_name": "Aditya & Riya Kapoor",
-      "cover_image_url": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=800",
+      "cover_image_url": "/images/drone/jaipur.webp",
       "location": "Jaipur, Rajasthan",
       "services_provided": "Drone Coverage, Wedding Photography",
       "completion_status": "COMPLETED",
@@ -1894,7 +1894,7 @@
       "id": "dfb154b9-708b-433d-ad9b-39743e9aa3da",
       "title": "Little Aarav Turns One",
       "client_name": "Manish & Pooja Singh",
-      "cover_image_url": "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800",
+      "cover_image_url": "/images/portraits/birthday.webp",
       "location": "Lucknow, Uttar Pradesh",
       "services_provided": "Baby Shoot, Family Portraits, Album Design",
       "completion_status": "COMPLETED",
@@ -1911,7 +1911,7 @@
       "id": "c8e78d24-fcff-4ce5-b33b-2cbedfa0072f",
       "title": "Editorial Fashion Lookbook",
       "client_name": "Threadworks Couture",
-      "cover_image_url": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800",
+      "cover_image_url": "/images/portraits/fashion.webp",
       "location": "Mumbai, Maharashtra",
       "services_provided": "Fashion Photography, Studio Lighting, Retouching",
       "completion_status": "COMPLETED",
@@ -1928,7 +1928,7 @@
       "id": "cebdd646-7b8b-40d6-aab4-88866e861f02",
       "title": "TechCorp Annual Summit",
       "client_name": "TechCorp India",
-      "cover_image_url": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800",
+      "cover_image_url": "/images/events/summit.webp",
       "location": "Bengaluru, Karnataka",
       "services_provided": "Corporate Event Coverage, Keynote Stills, Highlight Reel",
       "completion_status": "COMPLETED",
@@ -1945,7 +1945,7 @@
       "id": "92185c7f-43c8-4755-9dac-d6792bb587cf",
       "title": "Sunset Destination Wedding",
       "client_name": "Siddharth & Tara",
-      "cover_image_url": "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800",
+      "cover_image_url": "/images/weddings/coast.webp",
       "location": "Phuket, Thailand",
       "services_provided": "Destination Wedding Package, Drone, Cinematography",
       "completion_status": "COMPLETED",
@@ -1962,7 +1962,7 @@
       "id": "e99d57d1-9df7-4cbc-9d71-64290c2c605f",
       "title": "Traditional Bengali Wedding",
       "client_name": "Tanmay & Ishita Ghosh",
-      "cover_image_url": "https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?w=800",
+      "cover_image_url": "/images/weddings/kolkata.webp",
       "location": "Kolkata, West Bengal",
       "services_provided": "Traditional Wedding Coverage, Album Design",
       "completion_status": "COMPLETED",
@@ -1979,7 +1979,7 @@
       "id": "0d7aba45-fb2e-4e5b-983b-ff060061c105",
       "title": "Grand Reception Gala",
       "client_name": "Aryan & Nikita Khanna",
-      "cover_image_url": "https://images.unsplash.com/photo-1530023367847-a683933f4172?w=800",
+      "cover_image_url": "/images/weddings/reception.webp",
       "location": "Gurgaon, Haryana",
       "services_provided": "Reception Coverage, Cinematography, Live Photo Booth",
       "completion_status": "COMPLETED",
@@ -1996,7 +1996,7 @@
       "id": "0a099b31-5355-46ed-a065-8622c145f61d",
       "title": "Couple Portraits in Old Delhi",
       "client_name": "Pranav & Sakshi Mehta",
-      "cover_image_url": "https://images.unsplash.com/photo-1525258946800-98cfd641d0de?w=800",
+      "cover_image_url": "/images/portraits/delhi.webp",
       "location": "Delhi, India",
       "services_provided": "Couple Portrait Session, Editing",
       "completion_status": "COMPLETED",

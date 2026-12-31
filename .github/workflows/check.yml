@@ -7,6 +7,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Keep photography out of Git
+        run: |
+          if git ls-files -ci --exclude-from=.gitignore | grep -Ei '\.(webp|jpe?g|avif|heic|heif|tiff?|gif|png)$'; then
+            echo "Keep photo files in Google Drive and track only their references."
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc

@@ -7,7 +7,8 @@ import { read, store, api, useIdentity, useData, useConfig, toast } from '../../
 import { native, secret } from '../../platform'
 import { Button, date, Notice, Result } from '../../components/ui'
 import { Calendar, today } from '../availability/Calendar'
-import { Photo, image } from '../catalog/Catalog'
+import { Photo } from '../catalog/Catalog'
+import { image, thumbnail } from '../catalog/photography'
 import { useCart } from '../cart/store'
 import { usePayment } from '../payments/Payments'
 import type { Booking } from '../bookings/types'
@@ -240,7 +241,7 @@ export default function Checkout() {
             {(step === 1 || step === 4) &&
               items.map((s) => (
                 <article key={s.id} className="line sp-row cart-item">
-                  <Photo alt="" src={image(s)} />
+                  <Photo alt="" src={thumbnail(image(s))} />
                   <div className="grow">
                     <strong>{s.name}</strong>
                     <small>

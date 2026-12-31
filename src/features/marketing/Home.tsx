@@ -1,31 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Aperture,
-  CalendarDays,
-  Drama,
-  Plane,
-  Pause,
-  Play,
-  UserRound,
-  SlidersHorizontal,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Pause, Play } from 'lucide-react'
 import { categories } from '../../../shared/contracts'
 import { Counter, label } from '../../components/ui'
+import { studioPhoto } from '../catalog/photography'
+import { CategoryIcon } from '../catalog/CategoryIcon'
 import { Featured, Reviews } from '../catalog/Catalog'
 import { useIdentity } from '../../services/http'
 import { landing } from '../auth/Auth'
 import { useCart } from '../cart/store'
 
 const collection = [
-  ['hero_wedding.png', 'Weddings', 'WEDDING', 'Newlyweds walking through the château gardens'],
-  ['service-portrait.jpg', 'Portraits', 'PORTRAIT', 'A couple in the evening light'],
-  ['service-wedding.jpg', 'Ceremonies', 'WEDDING', 'Wedding ceremony under a floral canopy'],
-  ['service-drone.jpg', 'Aerial films', 'DRONE', 'An evening event filmed from above'],
+  ['weddings/udaipur.webp', 'Weddings', 'WEDDING', 'Newlyweds in an Udaipur palace courtyard'],
+  ['portraits/delhi.webp', 'Portraits', 'PORTRAIT', 'A couple on an Old Delhi rooftop'],
+  ['events/sangeet.webp', 'Events', 'EVENT', 'Dancing at a sangeet in Hyderabad'],
+  ['weddings/kolkata.webp', 'Ceremonies', 'WEDDING', 'A Bengali bride at her wedding in Kolkata'],
+  ['drone/jaipur.webp', 'Aerial films', 'DRONE', 'A Jaipur wedding courtyard seen from above'],
 ]
 const frameDuration = 5000
 function Showcase({ app = false }: { app?: boolean }) {
@@ -50,7 +40,7 @@ function Showcase({ app = false }: { app?: boolean }) {
   }, [])
   useEffect(() => {
     const next = new Image()
-    next.src = '/images/' + collection[(index + 1) % collection.length][0]
+    next.src = studioPhoto('/images/' + collection[(index + 1) % collection.length][0])
     if (paused || interacting) return
     let timer: number
     function schedule() {
@@ -98,7 +88,7 @@ function Showcase({ app = false }: { app?: boolean }) {
           <img
             key={collection[previous][0]}
             className="print departing"
-            src={'/images/' + collection[previous][0]}
+            src={studioPhoto('/images/' + collection[previous][0])}
             alt=""
             aria-hidden
           />
@@ -106,7 +96,7 @@ function Showcase({ app = false }: { app?: boolean }) {
         <img
           key={file}
           className={previous < 0 ? 'print' : 'print arriving'}
-          src={'/images/' + file}
+          src={studioPhoto('/images/' + file)}
           alt={alt}
           fetchPriority="high"
         />
@@ -226,7 +216,7 @@ export default function Home() {
         <img
           loading="lazy"
           className="print"
-          src="/images/cinema_rig.png"
+          src={studioPhoto('/images/studio/cinema.webp')}
           alt="Filmmakers setting up a cinema camera"
         />
         <div>
@@ -253,13 +243,6 @@ export default function Home() {
     </main>
   )
 }
-const icons: Record<(typeof categories)[number], LucideIcon> = {
-  WEDDING: Aperture,
-  EVENT: Drama,
-  PORTRAIT: UserRound,
-  DRONE: Plane,
-  EDITING: SlidersHorizontal,
-}
 export function AppHome() {
   const user = useIdentity((s) => s.user)
   const count = useCart((s) => s.items.length)
@@ -274,11 +257,10 @@ export function AppHome() {
         <h2>Plan a shoot</h2>
         <div className="categories">
           {categories.map((key) => {
-            const Icon = icons[key]
             return (
               <Link key={key} to={'/services?category=' + key}>
                 <span>
-                  <Icon size={23} />
+                  <CategoryIcon category={key} size={23} />
                 </span>
                 {label(key)}
               </Link>

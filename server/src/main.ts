@@ -4,7 +4,9 @@ import { Module } from '@nestjs/common'
 import { NestFactory } from '@nestjs/core'
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify'
 import cookie from '@fastify/cookie'
-import { cfg, origins } from './config/env'
+import { resolve } from 'node:path'
+import { cfg, get, origins, root } from './config/env'
+import { registerPhotography } from './integrations/photography'
 import { pool } from './db'
 import auth from './modules/identity/auth'
 import catalog from './modules/catalog'
@@ -59,6 +61,11 @@ export async function createApp() {
       .header('X-Content-Type-Options', 'nosniff')
       .header('Referrer-Policy', 'no-referrer')
   })
+  registerPhotography(
+    adapter.getInstance(),
+    resolve(root, '../.local/drive-photos'),
+    get('GOOGLE_PHOTO_SERVICE_ACCOUNT_FILE') || get('GOOGLE_SERVICE_ACCOUNT_FILE'),
+  )
   const stop = await listen()
   await app.init()
   return {

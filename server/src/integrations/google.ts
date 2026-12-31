@@ -1,17 +1,15 @@
-import { GoogleAuth } from 'google-auth-library'
+import { driveFiles as drive, folderMetadata, googleToken } from './google-api'
 import { DateTime } from 'luxon'
 import { get, ready } from '../config/env'
 import { check, byId, update } from '../db'
 import { closed } from '../../../shared/contracts'
-const drive = 'https://www.googleapis.com/drive/v3/files'
-const clients = new Map<string, GoogleAuth>()
+
 async function request(url: string, method = 'GET', body?: object) {
   check(ready('GOOGLE_SERVICE_ACCOUNT_FILE'), 'Google service account is not configured.', 503)
-  const scope = 'https://www.googleapis.com/auth/' + (url.includes('/drive/') ? 'drive' : 'calendar.events')
-  const auth =
-    clients.get(scope) || new GoogleAuth({ keyFile: get('GOOGLE_SERVICE_ACCOUNT_FILE'), scopes: [scope] })
-  clients.set(scope, auth)
-  const token = await auth.getAccessToken()
+  const token = await googleToken(
+    get('GOOGLE_SERVICE_ACCOUNT_FILE'),
+    url.includes('/drive/') ? 'drive' : 'calendar.events',
+  )
   return fetch(url, {
     method,
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -40,11 +38,11 @@ export async function share(link: string, emailAddress: string, role: 'reader' |
 }
 export async function createFolder(name: string, email: string) {
   const parent = get('GOOGLE_DRIVE_FOLDER_ID')
-  const res = await request(drive + '?supportsAllDrives=true&fields=id', 'POST', {
-    name,
-    mimeType: 'application/vnd.google-apps.folder',
-    parents: parent ? [parent] : undefined,
-  })
+  const res = await request(
+    drive + '?supportsAllDrives=true&fields=id',
+    'POST',
+    folderMetadata(name, parent),
+  )
   check(res.ok, 'Google Drive could not create a folder.', 502)
   const link = 'https://drive.google.com/drive/folders/' + ((await res.json()) as { id: string }).id
   await share(link, email, 'writer')

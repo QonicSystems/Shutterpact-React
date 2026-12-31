@@ -1,4 +1,5 @@
 import { useData } from '../../services/http'
+import { projectCover, studioPhoto } from '../catalog/photography'
 import { Photo } from '../catalog/Catalog'
 import { date, Result } from '../../components/ui'
 interface Project {
@@ -28,13 +29,14 @@ export function Portfolio() {
       <section className="sp-heading">
         <p className="eyebrow">Selected projects</p>
         <h1>Our Portfolio</h1>
+        <small>These project stories feature AI-generated photography.</small>
       </section>
       <Result query={projects}>
         {(data) => (
           <div className="stories">
             {data.map((item) => (
               <article className="sp-card" key={item.id}>
-                <Photo src={item.coverImageUrl} alt={item.title} />
+                <Photo src={projectCover(item.id, item.coverImageUrl)} alt={item.title} />
                 <div className="sp-stack">
                   <span className="eyebrow">{item.completionStatus}</span>
                   <h3>{item.title}</h3>
@@ -72,9 +74,16 @@ export function Team() {
   const staff = useData<Staff[]>('employees/team')
   return (
     <main className="wrap">
-      <section className="sp-heading">
-        <p className="eyebrow">Behind the lens</p>
-        <h1>Meet the Team</h1>
+      <section className="sp-heading crew-intro">
+        <div>
+          <p className="eyebrow">Behind the lens</p>
+          <h1>Meet the Team</h1>
+        </div>
+        <img
+          className="print"
+          src={studioPhoto('/images/studio/film.webp')}
+          alt="An illustration of filmmakers reviewing a shot"
+        />
       </section>
       <Result query={staff}>
         {(team) => (

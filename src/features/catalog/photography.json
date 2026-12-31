@@ -1,0 +1,130 @@
+{
+  "services": {
+    "candid-wedding-photography": "/images/weddings/udaipur.webp",
+    "traditional-wedding-photography": "/images/weddings/mandap.webp",
+    "wedding-cinematography": "/images/studio/cinema.webp",
+    "pre-wedding-shoot": "/images/weddings/manali.webp",
+    "post-wedding-shoot": "/images/weddings/after.webp",
+    "destination-wedding-photography": "/images/weddings/coast.webp",
+    "drone-wedding-coverage": "/images/drone/jaipur.webp",
+    "bridal-portrait-shoot": "/images/weddings/kolkata.webp",
+    "groom-portrait-shoot": "/images/portraits/groom.webp",
+    "couple-portrait-session": "/images/portraits/couple.webp",
+    "engagement-photography": "/images/weddings/goa.webp",
+    "ring-ceremony-coverage": "/images/weddings/rings.webp",
+    "haldi-ceremony-photography": "/images/weddings/haldi.webp",
+    "mehendi-photography": "/images/weddings/mehendi.webp",
+    "sangeet-coverage": "/images/events/sangeet.webp",
+    "baraat-coverage": "/images/weddings/baraat.webp",
+    "reception-photography": "/images/weddings/reception.webp",
+    "wedding-teaser-films": "/images/weddings/teaser.webp",
+    "wedding-highlight-films": "/images/weddings/highlights.webp",
+    "full-wedding-documentary-film": "/images/weddings/documentary.webp",
+    "same-day-edit-videos": "/images/studio/sameday.webp",
+    "wedding-live-streaming": "/images/weddings/livestream.webp",
+    "wedding-album-designing": "/images/studio/album.webp",
+    "premium-photo-album-printing": "/images/studio/prints.webp",
+    "birthday-party-photography": "/images/portraits/birthday.webp",
+    "anniversary-photography": "/images/events/anniversary.webp",
+    "baby-shower-photography": "/images/events/baby-shower.webp",
+    "naming-ceremony-photography": "/images/events/naming.webp",
+    "housewarming-event-coverage": "/images/events/housewarming.webp",
+    "family-event-photography": "/images/events/garden.webp",
+    "religious-event-photography": "/images/events/prayer.webp",
+    "festival-event-coverage": "/images/events/festival.webp",
+    "school-college-event-coverage": "/images/events/graduation.webp",
+    "concert-photography": "/images/events/concert.webp",
+    "stage-event-photography": "/images/events/dance.webp",
+    "award-show-coverage": "/images/events/awards.webp",
+    "exhibition-photography": "/images/events/exhibition.webp",
+    "fashion-show-photography": "/images/portraits/fashion.webp",
+    "maternity-photoshoot": "/images/portraits/maternity.webp",
+    "newborn-baby-photography": "/images/portraits/newborn.webp",
+    "kids-photography": "/images/portraits/children.webp",
+    "family-portrait-photography": "/images/portraits/family.webp",
+    "drone-photography": "/images/drone/kerala.webp",
+    "drone-videography": "/images/drone/pilot.webp",
+    "aerial-event-coverage": "/images/drone/festival.webp",
+    "real-estate-drone-shoots": "/images/drone/estate.webp",
+    "resort-hotel-drone-shoots": "/images/drone/resort.webp",
+    "photo-retouching": "/images/studio/retouch.webp",
+    "color-grading": "/images/studio/grading.webp",
+    "video-editing": "/images/studio/editing.webp",
+    "cinematic-editing": "/images/studio/film.webp",
+    "album-designing": "/images/studio/book.webp",
+    "reel-editing": "/images/studio/reels.webp"
+  },
+  "projects": {
+    "52c3a9d2-bcdf-4ce8-8acd-3b5bffb3075f": {
+      "original": "https://images.unsplash.com/photo-1519741497674-611481863552?w=800",
+      "image": "/images/weddings/udaipur.webp"
+    },
+    "451c9ad2-94e1-470b-b642-fbc2959545dd": {
+      "original": "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800",
+      "image": "/images/weddings/manali.webp"
+    },
+    "9455e484-4489-4706-a720-b6c3b6ca7a08": {
+      "original": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800",
+      "image": "/images/weddings/goa.webp"
+    },
+    "6f1c2399-db23-4be6-9b3b-3a8575be09f3": {
+      "original": "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=800",
+      "image": "/images/events/sangeet.webp"
+    },
+    "8ca6ec27-b66a-4f71-9ea8-915e60fcc5df": {
+      "original": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=800",
+      "image": "/images/drone/jaipur.webp"
+    },
+    "dfb154b9-708b-433d-ad9b-39743e9aa3da": {
+      "original": "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800",
+      "image": "/images/portraits/birthday.webp"
+    },
+    "c8e78d24-fcff-4ce5-b33b-2cbedfa0072f": {
+      "original": "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800",
+      "image": "/images/portraits/fashion.webp"
+    },
+    "cebdd646-7b8b-40d6-aab4-88866e861f02": {
+      "original": "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800",
+      "image": "/images/events/summit.webp"
+    },
+    "92185c7f-43c8-4755-9dac-d6792bb587cf": {
+      "original": "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=800",
+      "image": "/images/weddings/coast.webp"
+    },
+    "e99d57d1-9df7-4cbc-9d71-64290c2c605f": {
+      "original": "https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?w=800",
+      "image": "/images/weddings/kolkata.webp"
+    },
+    "0d7aba45-fb2e-4e5b-983b-ff060061c105": {
+      "original": "https://images.unsplash.com/photo-1530023367847-a683933f4172?w=800",
+      "image": "/images/weddings/reception.webp"
+    },
+    "0a099b31-5355-46ed-a065-8622c145f61d": {
+      "original": "https://images.unsplash.com/photo-1525258946800-98cfd641d0de?w=800",
+      "image": "/images/portraits/delhi.webp"
+    }
+  },
+  "reviewStock": [
+    "https://images.unsplash.com/photo-1542740348-39501cd6e2b4?w=200",
+    "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200",
+    "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200",
+    "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200",
+    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+    "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200",
+    "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?w=200",
+    "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=200",
+    "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200",
+    "https://images.unsplash.com/photo-1463453091185-61582044d556?w=200",
+    "https://images.unsplash.com/photo-1546961342-1d51b3f1b59a?w=200",
+    "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200",
+    "https://images.unsplash.com/photo-1521119989659-a83eee488004?w=200",
+    "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=200",
+    "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200",
+    "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=200",
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200",
+    "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200",
+    "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200",
+    "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=200",
+    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"
+  ]
+}

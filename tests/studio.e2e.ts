@@ -171,10 +171,12 @@ test('installed app navigation, photo browsing, service search and profile sheet
   await page.getByRole('button', { name: 'Next photograph' }).click()
   await expect(page.locator('.showcase-photo img:not(.departing)')).toHaveAttribute(
     'src',
-    '/images/service-portrait.jpg',
+    '/images/portraits/delhi.webp',
   )
   await expect(page.locator('.showcase figcaption a')).toHaveCount(0)
-  await page.locator('.categories').getByRole('link', { name: 'Drone' }).click()
+  const drone = page.locator('.categories').getByRole('link', { name: 'Drone' })
+  await expect(drone.locator('svg.lucide-drone')).toBeVisible()
+  await drone.click()
   await expect(page.locator('.group-cover h2')).toContainText('Drone')
   const search = page.getByRole('searchbox', { name: 'Find a service' })
   await search.fill('xyznone123')
@@ -265,25 +267,30 @@ test('home photographs advance, pause, loop and respect reduced motion', async (
   await page.goto('/')
   const photo = page.locator('.showcase-photo img:not(.departing)')
   const advance = () => page.clock.fastForward(5100)
-  await expect(photo).toHaveAttribute('src', '/images/hero_wedding.png')
+  await expect(photo).toHaveAttribute('src', '/images/weddings/udaipur.webp')
   await page.getByRole('button', { name: 'Pause slideshow' }).waitFor()
   await expect(page.locator('.picks article').first()).toBeVisible()
   await advance()
-  await expect(photo).toHaveAttribute('src', '/images/service-portrait.jpg')
+  await expect(photo).toHaveAttribute('src', '/images/portraits/delhi.webp')
   await page.getByRole('button', { name: 'Pause slideshow' }).click()
   await page.mouse.move(1, 1)
   await advance()
-  await expect(photo).toHaveAttribute('src', '/images/service-portrait.jpg')
+  await expect(photo).toHaveAttribute('src', '/images/portraits/delhi.webp')
   await page.getByRole('button', { name: 'Play slideshow' }).click()
   await page.mouse.move(1, 1)
-  for (const file of ['service-wedding.jpg', 'service-drone.jpg', 'hero_wedding.png']) {
+  for (const file of [
+    'events/sangeet.webp',
+    'weddings/kolkata.webp',
+    'drone/jaipur.webp',
+    'weddings/udaipur.webp',
+  ]) {
     await advance()
     await expect(photo).toHaveAttribute('src', '/images/' + file)
   }
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.getByRole('button', { name: 'Play slideshow' })).toBeVisible()
   await advance()
-  await expect(photo).toHaveAttribute('src', '/images/hero_wedding.png')
+  await expect(photo).toHaveAttribute('src', '/images/weddings/udaipur.webp')
   await page.getByRole('button', { name: 'Previous photograph' }).click()
-  await expect(photo).toHaveAttribute('src', '/images/service-drone.jpg')
+  await expect(photo).toHaveAttribute('src', '/images/drone/jaipur.webp')
 })

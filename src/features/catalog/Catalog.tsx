@@ -7,10 +7,8 @@ import { Button, Dialog, label, Result } from '../../components/ui'
 import { buildIndex } from './search'
 import { useCart } from '../cart/store'
 import { ServiceDates } from '../availability/Calendar'
-export const image = (item: Product) =>
-  item.imageUrl && item.imageUrl !== '/images/service-event.jpg'
-    ? item.imageUrl
-    : '/images/service-' + (item.category === 'EVENT' ? 'cinema' : item.category.toLowerCase()) + '.jpg'
+import { categoryCover, image, reviewPortrait, studioPhoto, thumbnail } from './photography'
+import { CategoryIcon } from './CategoryIcon'
 export function Photo({ src, alt }: { src?: string | null; alt: string }) {
   const [failed, setFailed] = useState<string>()
   if (!src || failed === src)
@@ -19,18 +17,25 @@ export function Photo({ src, alt }: { src?: string | null; alt: string }) {
         {alt.trim().slice(0, 1)}
       </span>
     ) : null
-  return <img className="sp-photo" alt={alt} src={src} loading="lazy" onError={() => setFailed(src)} />
+  return (
+    <img
+      className="sp-photo"
+      alt={alt}
+      src={studioPhoto(src)}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(src)}
+    />
+  )
 }
 function Card({ item, compare, selected }: { item: Product; compare?: () => void; selected?: boolean }) {
   const { items, add, remove } = useCart(),
     added = items.some((v) => v.id === item.id)
   return (
     <article className="sp-card">
-      {(!compare || !image(item).startsWith('/images/service-')) && (
-        <Link to={'/services/' + item.slug} tabIndex={-1}>
-          <Photo src={image(item)} alt={item.name} />
-        </Link>
-      )}
+      <Link to={'/services/' + item.slug} tabIndex={-1}>
+        <Photo src={thumbnail(image(item))} alt={item.name} />
+      </Link>
       <div className="sp-stack">
         <div className="sp-row spread">
           <span className="eyebrow">{label(item.category)}</span>
@@ -98,7 +103,10 @@ export function Reviews() {
       <div className="sp-tabs">
         {categories.map((k) => (
           <button key={k} type="button" aria-pressed={k === category} onClick={() => set(k)}>
-            {label(k)}
+            <span className="category-label">
+              <CategoryIcon category={k} />
+              {label(k)}
+            </span>
           </button>
         ))}
       </div>
@@ -110,7 +118,7 @@ export function Reviews() {
                 <div className="stars">{'★'.repeat(r.rating)}</div>
                 <p>“{r.message}”</p>
                 <div className="sp-row">
-                  {r.clientPhotoUrl && <Photo src={r.clientPhotoUrl} alt="" />}
+                  <Photo src={reviewPortrait(r)} alt="" />
                   <div>
                     <strong>{r.clientName}</strong>
                     <small>{[r.serviceTaken, r.location].filter(Boolean).join(' • ')}</small>
@@ -213,9 +221,12 @@ export default function Catalog() {
           )}
         </form>
         <div ref={categoriesBar} className="sp-tabs">
-          {['ALL', ...categories].map((k) => (
+          {(['ALL', ...categories] as const).map((k) => (
             <button key={k} aria-pressed={k === filter} onClick={() => changeCategory(k)}>
-              {label(k)}
+              <span className="category-label">
+                {k !== 'ALL' && <CategoryIcon category={k} />}
+                {label(k)}
+              </span>
             </button>
           ))}
         </div>
@@ -257,10 +268,7 @@ export default function Catalog() {
                 return group.length ? (
                   <section className="service-group" key={key}>
                     <div className="group-cover">
-                      <Photo
-                        src={'/images/service-' + (key === 'EVENT' ? 'cinema' : key.toLowerCase()) + '.jpg'}
-                        alt={label(key)}
-                      />
+                      <Photo src={categoryCover[key]} alt={label(key)} />
                       <h2>
                         {label(key)}{' '}
                         <small>

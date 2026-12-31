@@ -25,7 +25,11 @@
     "test:integration": "node scripts/studio.mjs integration",
     "brand": "node scripts/brand.mjs",
     "local:ios": "node scripts/device.mjs ios",
-    "local:android": "node scripts/device.mjs android"
+    "local:android": "node scripts/device.mjs android",
+    "photos:thumbnails": "tsx scripts/photos.mjs thumbnails",
+    "photos:upload": "tsx scripts/photos.mjs upload",
+    "photos:verify": "tsx scripts/photos.mjs verify",
+    "photos:pull": "tsx scripts/photos.mjs pull"
   },
   "dependencies": {
     "@aparajita/capacitor-secure-storage": "^9",

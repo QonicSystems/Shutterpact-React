@@ -58,6 +58,8 @@ Capacitor and installed standalone browsers use the app layout in `src/app/AppSh
 
 `src/styles/design.css` contains the palette, typography and edge masks for display photographs. `public.css` handles the public screens, `app.css` the shared controls and workspaces, and `mobile.css` the installed layout. Image masks affect presentation only. They leave source files, downloads, QR codes and signatures intact.
 
+All 56 studio photos come from [Google Drive](docs/PHOTOGRAPHY.md). Web, Android and iOS request them through the API. The repository contains file IDs and checksums. Set `GOOGLE_PHOTO_SERVICE_ACCOUNT_FILE` to a read-only credential path outside the checkout, or run `npm run photos:pull` with Drive access to populate the Git-ignored development cache. No photo binaries are required to build or run the automated tests.
+
 ## Feature guide
 
 ### Discovery and booking

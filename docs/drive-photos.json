@@ -1,0 +1,295 @@
+{
+  "collection": {
+    "name": "Application_Development_Data",
+    "id": "18uyuBS8CdgcI0znqAcmSJlt7F4UNryl1"
+  },
+  "folders": {
+    "weddings": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+    "events": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+    "portraits": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+    "drone": "1x-E7l0eGAQiHNCzS1djTcIihP2v58Ci1",
+    "studio": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK"
+  },
+  "files": {
+    "weddings/after.webp": {
+      "id": "1FlGHqzwlxAn3nQZlngxqBp34L4KZCKz3",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "cddb03a1e5bd772a8a2fe7c6787136a6dd11621d5b7b6323f06fcecc6873630e"
+    },
+    "weddings/baraat.webp": {
+      "id": "1vq4-QYUN-3PFznbKeN7fktLWkwSpNx6e",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "3da46eb356db65ec9956271483f33e3a85a10946458ed4aa0880a98bea9c4f36"
+    },
+    "weddings/coast.webp": {
+      "id": "1ICCUruW-i9aXvhQgWZ-Fde7k-1uwJ44B",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "b398cd819c5f8827e89fb9ce62c7324b8db570c549107f17f0ef865ab674dd46"
+    },
+    "weddings/documentary.webp": {
+      "id": "1cvbWEvWS5-8p0o5eIfJF6v8RWbAWkHOV",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "0c8cfaecc78ab6378946d7f75bc51b3de4fd3649537854c56184e62c8e30e33e"
+    },
+    "weddings/goa.webp": {
+      "id": "1_mTvRh4E7L2ls2RwogDRLuz9DcngW1qv",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "ffd355d558d3085932d1e34aa53c70fa59ffc5e35ae78a9d8719c483a5aebf68"
+    },
+    "weddings/haldi.webp": {
+      "id": "11fpNWzd1JEYRgBbRCw8X6sIMOrdtaC0b",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "c1e308c66ca96bd3450db8c90f9792e6440930613b03c9a1dec3262a071ade98"
+    },
+    "weddings/highlights.webp": {
+      "id": "1ck0rOTX9jgNeWeRUuYxFRLhEye-NXil_",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "517c39657f7ecb12aba5fe0c2af0a90e6930e170c7b5172a3d60a56fa3156a48"
+    },
+    "weddings/kolkata.webp": {
+      "id": "1inwbmuASuPkdhT4acUVT-34fl2xmkhZT",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "e9c9c8c97699b4768e771eed0103c8a781090e4d05f1cc0e4bb30b3feee25cd6"
+    },
+    "weddings/livestream.webp": {
+      "id": "1gkt2PUhmEgh1lPySOWZy1dsMJyh-ngmz",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "9340f65593de608d90afbd466f5a4afefa665fb53c175820b429d7e3f49cb464"
+    },
+    "weddings/manali.webp": {
+      "id": "1g_rZS6XdSflKjkDHJKFaODFnzG22r3VW",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "0d036a6a9654f3764c26a2b3028d1f68ff7f6321c7fb501bc8601b3ce8a04bf4"
+    },
+    "weddings/mandap.webp": {
+      "id": "1U1RgT0t05iPLfSfypVHHCXwiChz-z7SR",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "f2a2705fc051d8fce13c5c8a941dd75b23f81c67cdfa5317420ae624e66cccc5"
+    },
+    "weddings/mehendi.webp": {
+      "id": "1vuqlLrkWXrTIbshvFsMKgcCjb7HHhy7D",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "3f759ad1d22e8dc85c5fb59f102af3bc84b8f17029927c8e18aa5ff7eacf3c03"
+    },
+    "weddings/reception.webp": {
+      "id": "1yjAbERcjPz-SmtclUdzcIzePl4q6Cwoz",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "14228b3ef8462d4cb35a6c18ff52121880176b04ee2e9ccf389c28b095cc3a50"
+    },
+    "weddings/rings.webp": {
+      "id": "1xT9scNAJO37RE6oNWtxOQSCSczmlW30D",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "d34ac0eae7e726a7cd9224960e99d222875d975c71ae5e5727648d734ee4e2fa"
+    },
+    "weddings/teaser.webp": {
+      "id": "1Bcpw-6l2TJjYIAwlQp0Ef4JY44D3UTYo",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "70355699db492e379296380a87a96481b574369a699d0314e6e052c2da85ae8a"
+    },
+    "weddings/udaipur.webp": {
+      "id": "1oVVfk8Z8UeEY48LA2a60o_6bSZxVbIBi",
+      "folder": "1EgKzzFTVi7SsOvLxHOwzRRbHBECyMwzo",
+      "sha256": "b7a6db32c27833f0e2a251ff796d108999592f65ff86e9fb7827c6e9bcb36e63"
+    },
+    "events/anniversary.webp": {
+      "id": "1lWLH_jRSUeJHa2NaxmlDzPZh7n7g58Gd",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "7de9cdfcc8d00a44adc038e1d6d68d66d4ec0b3d731a4e4176259cb2acbe5a76"
+    },
+    "events/awards.webp": {
+      "id": "1BDbNGX7F7u8MVDiYUlgA684vuq6E8Cnu",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "3b643ff4738689e472b55f1a0e5db83b10ecc40be0ae769d4997d07d14b21388"
+    },
+    "events/baby-shower.webp": {
+      "id": "1hArdbHk5RODNP30tfOiwD_4rQBglE3wD",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "ab76a4bbf7c231273d6e3618a6d39140e9aba2daeb6e70746bc654c40a34676c"
+    },
+    "events/concert.webp": {
+      "id": "1e2F82BgZdbIW-ywGRWUGzVKda0zdgh0S",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "7c22d2b79d6983500b25202b8740096e041601a079afdf01cb4b29f9a599fd22"
+    },
+    "events/dance.webp": {
+      "id": "1Db0s8XLZMY5ndestHuOGLjXJPAAMjqkI",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "5127a1de85d8e9bc926427fd1826c711f338ba99ad3b086cadf7ba3843d74693"
+    },
+    "events/exhibition.webp": {
+      "id": "1IqtLGSHtvcAZb36o_U1oUigyMAyOOivl",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "e41981d7f445822e50e1fbc8e52e21d991435c5a275c90af211e3b5cbc29eba9"
+    },
+    "events/festival.webp": {
+      "id": "1RXsJTKDGUEoHQNwNKk3auIapZcxxGg77",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "36e282f5cca9096fa4750c42df9ea03fcfcc675d196d36c6399c3fb2f19aed1f"
+    },
+    "events/garden.webp": {
+      "id": "154Sktfnko6_qv16j0uPy45RyixNsUMHA",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "c07aa2a158ff5615f632be1be29e03b28f87ab935a2964a8c82beafdfa5d9b34"
+    },
+    "events/graduation.webp": {
+      "id": "1cMg3ke7rbWQJOHJBduHEyE4Tc4kq-Iuk",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "59b20bcfbddde566783ff6acaf8e9f569879be095b919e963a8e46969c975e4b"
+    },
+    "events/housewarming.webp": {
+      "id": "1ubOp7iTenVWTnsfTujbrTnG9d_3_tjCt",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "e5f7f2273a8bdc4178aeb20180ab365c5ce33a9d634ca6ebb95e4436a0273dbe"
+    },
+    "events/naming.webp": {
+      "id": "1oU_3FOwHSaPioz1WhKC-XL5PjFDwdAI9",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "84274f6384baafc83f59fb758216fc7b1d5d5210982b034379ee5cef0afd293b"
+    },
+    "events/prayer.webp": {
+      "id": "1wT5zOrHOju34BhEs7iVGc-gU2qvgJ7w3",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "43c0d5a6be25ebad4439128b01c0e11f878cd4400f69489ec12db51c0ca08706"
+    },
+    "events/sangeet.webp": {
+      "id": "1r4xkXohH8ct1HOUeoiy2yYBeHmDBcO5i",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "b591c3ab2bdb3745bd7aada3103a42782e0616eb9d3f50241308555c66131de2"
+    },
+    "events/summit.webp": {
+      "id": "1VzR7Eo3HQSPxaJz-O5KRCxkyRHC1Of-W",
+      "folder": "11LbdxCQx2pGxH7jPvyxltVbYqVNoZcRJ",
+      "sha256": "19cfdaaf61792a9b36fa40a819e8b12a18c8da835deef63476fe9b86cb93199d"
+    },
+    "portraits/birthday.webp": {
+      "id": "1GQYoW0mSJNUnQ8Jeta7NNMls9EjzP6Qd",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "e94faf8e7c07c7f0df02ec9f8f0ee0eae6fda53c5bd32b22b14a90c64a0bf14a"
+    },
+    "portraits/children.webp": {
+      "id": "1Uu4lsZmOPh_mwkV0jUbmByBTRbQbcexU",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "8b07cd4cdbb9c78acab507fa7e12f0e55404ff3a42af845e014827938322614e"
+    },
+    "portraits/couple.webp": {
+      "id": "1FzNkH7ja3yv9ptWtuZ8JvpMyJUc5n2zM",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "eb519a99cad489eacbeb9a76832d4af7c00b657d586018ec4190bcb542fb2cfc"
+    },
+    "portraits/delhi.webp": {
+      "id": "1CGnyJ4rqnXLcJUcjMFbgrKk8TH7qIJb0",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "b07b3711152ed3da6d0a6c8648725128784808b62419c39fdb7ec90326a01f36"
+    },
+    "portraits/family.webp": {
+      "id": "1Sq8cG_6XxKuV30loq18AzzGjS7rkD5Ke",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "85e483798cbde9bd8fd32c12ab728d0c5ec5c666208d5c53d685dd1f45a43f8f"
+    },
+    "portraits/fashion.webp": {
+      "id": "1TuLrIu3yzvL37Wk5TCpJJNl2crJ3Grj3",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "5f62a2a7a269a93bc984dbcb783397547c6138e430c9e250d57a1a1df8d76ac2"
+    },
+    "portraits/groom.webp": {
+      "id": "1xT2xzHcnqxLyc5-po1ai1NOt7CUsXX-y",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "2eb47dcbabff20cbeb12e0af9f57a44b4eefdc575adc4ce99b88644b3240ad52"
+    },
+    "portraits/maternity.webp": {
+      "id": "1Wz4A4N0heUYFMHT9_oPbggRSzMVYUE9A",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "b4f0ca2232b63178c7d43adf002b6d5c63a37b1097724f6891a735d0ff57434d"
+    },
+    "portraits/newborn.webp": {
+      "id": "13kGP0C3R-o1ArOF-ORfzrIKAErZZAqF3",
+      "folder": "14TaATZBobj7zydn7DG8hAd8RqgXD4QpJ",
+      "sha256": "08d5913215c48e3bfcf3f68e18d9802241dfd52932a622ef9eb5f533068a93f0"
+    },
+    "drone/estate.webp": {
+      "id": "1O2oiu8FZZT843JOf1C1MN1wqcHLOjKi3",
+      "folder": "1x-E7l0eGAQiHNCzS1djTcIihP2v58Ci1",
+      "sha256": "ab5e89ad95044383ebd51bd58bc2be05879ac4c06f65ae3a7946bdb880cbc966"
+    },
+    "drone/festival.webp": {
+      "id": "1uzBiY7DG8vY4HKJScb8fR0i7O6yTRhK5",
+      "folder": "1x-E7l0eGAQiHNCzS1djTcIihP2v58Ci1",
+      "sha256": "09fab77ffce2f0be014fb68d6886e5dfa56b63ee154a2434f51b6fb86a87f7c7"
+    },
+    "drone/jaipur.webp": {
+      "id": "19PPkkpGuVyZn1wgZM2MYSjvPWs-wSC2n",
+      "folder": "1x-E7l0eGAQiHNCzS1djTcIihP2v58Ci1",
+      "sha256": "8d9b1f40340a09dfdf9aead34152a3482255f82cff3a841fe8efdcf0a04b7d16"
+    },
+    "drone/kerala.webp": {
+      "id": "1jGgZkWbQzx63JqgJwUeYw3Zx-bHuP-L3",
+      "folder": "1x-E7l0eGAQiHNCzS1djTcIihP2v58Ci1",
+      "sha256": "68cc3318e80f73fe7b30a2ce5e4f17d37d5b802bdefa05b6f91d8d3395ca0976"
+    },
+    "drone/pilot.webp": {
+      "id": "1o_o3Lun6G491Y3K7T143RCBgzGN49bI6",
+      "folder": "1x-E7l0eGAQiHNCzS1djTcIihP2v58Ci1",
+      "sha256": "fe6798ac53044e30d5dc7496338774b42506ae83e658b8dbb27c30567a9b980b"
+    },
+    "drone/resort.webp": {
+      "id": "1Hh9MMvh4L7Qbztm8zipXktY4oB_1r7Lz",
+      "folder": "1x-E7l0eGAQiHNCzS1djTcIihP2v58Ci1",
+      "sha256": "38eeeae7e0356d538ca518060c1d53242c67639ea16bc3ec70e846fccfeacf28"
+    },
+    "studio/album.webp": {
+      "id": "1sOYmta0BdL7-Q2TudC2I6UEvy-hsZm5l",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "7aaafe586f78a2844880ab88bfe2e8e50c76ebee599f80242447a7f25d245c14"
+    },
+    "studio/book.webp": {
+      "id": "1QuQEC2UgQWeEPZ3KcCn-WdrfWIKzzfEk",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "e39b7e3bb69ed87f5eed736d42b2a5cfe22de39eccf3948144976943f20e1ab5"
+    },
+    "studio/cinema.webp": {
+      "id": "1d30I-q1lkV5f-qWnIbCujBYMTvHjmgHu",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "963bfa397a97b8b7784c2951acdf526f7ef3cc12a0481384b22f0ae69bb603e7"
+    },
+    "studio/crew.webp": {
+      "id": "1YUPWe7lup5mcDQ26uE7UZs70_7WdJp3R",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "d91079d3b28f175f388e6ad462c0c7c96a7692762a40a3cbabb19853d74b0b1a"
+    },
+    "studio/editing.webp": {
+      "id": "1sS5zgmdahLztYxItAYQjVnDzZt7W3IOQ",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "cc0c5b9cbcf245378fb28d03db5f795c8d007b015d96bdedd9f5fec4badc0f3e"
+    },
+    "studio/film.webp": {
+      "id": "1f3V4852-8zeDB-DQWRlcANPapZ0G83-H",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "55c65f904f76eedbe070c8e74d361933864d98e0cc77db8432e9d8e3b6ea227f"
+    },
+    "studio/grading.webp": {
+      "id": "1NvTna3z4WRoKNZ5bIDVIRBlywE205X_o",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "69d9d41b7543973d50558d09937b34ba0f998814fa6306feeb7792c18d38f2cb"
+    },
+    "studio/prints.webp": {
+      "id": "1jwt2lyumY2m-8NadKqcO0baw_FAakzFN",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "eda5405f55de258d7489562608696311386b75180347861089a184bff8544481"
+    },
+    "studio/reels.webp": {
+      "id": "1NRvxOgzTkxSjq5ZNrTjkx90aW46e9EUW",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "c9c8610e74a103f4b00883d4041b25a748c030777b4d38609c94357057036ce5"
+    },
+    "studio/retouch.webp": {
+      "id": "12veVLGboBedgUeG_Ny7iOqD7ZCnJwajY",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "79425aa47d29050f1f913c5c7f0db795ae4ed08592eb56a0b819f66ff6d99b6f"
+    },
+    "studio/sameday.webp": {
+      "id": "1HqKLNyK1L7JCLVVPhwUR8x9O0Eb2CHqF",
+      "folder": "1ABfyc8b22R_bK9I8X93EJYqy65ADYwFK",
+      "sha256": "b9aff3a79eb77ed9182ca8f3c2ccc36d979de3ea14b237d89bcdcd304de0178d"
+    }
+  }
+}

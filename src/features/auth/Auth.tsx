@@ -1,3 +1,4 @@
+import { studioPhoto } from '../catalog/photography'
 import { Brand } from '../../components/Brand'
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
@@ -151,7 +152,7 @@ export default function Auth({ mode }: { mode: 'register' | 'login' | 'admin' | 
   }
   return (
     <main className="wrap auth-screen">
-      <img className="print" src="/images/service-portrait.jpg" alt="" />
+      <img className="print" src={studioPhoto('/images/portraits/fashion.webp')} alt="" />
       <section className="box narrow sp-stack">
         <Brand stacked />
         {admin && <p className="eyebrow">Staff</p>}

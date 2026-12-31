@@ -26,6 +26,7 @@ const assets = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.woff2': 'font/woff2',
@@ -39,7 +40,10 @@ createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff')
     res.setHeader('Referrer-Policy', 'same-origin')
     res.setHeader('X-Frame-Options', 'DENY')
-    if (/^\/(?:api|actuator|oauth2\/authorization|login\/oauth2)(?:\/|$)/.test(pathname)) {
+    if (
+      /^\/(?:api|actuator|oauth2\/authorization|login\/oauth2)(?:\/|$)/.test(pathname) ||
+      /^\/images\/.+\.webp$/.test(pathname)
+    ) {
       const proxy = request(
         {
           hostname: upstream.hostname,

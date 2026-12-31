@@ -264,7 +264,7 @@
   gap: 8px;
 }
 .app-shell .stories .sp-photo {
-  aspect-ratio: 1.22;
+  aspect-ratio: 1.38;
 }
 .app-shell .stories {
   gap: 32px;
@@ -407,7 +407,7 @@
   }
   .app-home .showcase img {
     aspect-ratio: 1.4;
-    max-height: 45svh;
+    max-height: max(45svh, 51vw);
   }
   .app-shell .group-cover {
     display: grid;

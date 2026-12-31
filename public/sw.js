@@ -1,5 +1,5 @@
 /* global self, caches, fetch, URL */
-const version = 'sp-public-v3'
+const version = 'sp-public-v4'
 const offline = '/offline'
 self.addEventListener('install', (event) =>
   event.waitUntil(
@@ -16,11 +16,6 @@ self.addEventListener('install', (event) =>
         '/icon-512.png',
         '/images/brand.svg',
         '/images/brand-stacked.svg',
-        '/images/service-wedding.jpg',
-        '/images/service-drone.jpg',
-        '/images/service-portrait.jpg',
-        '/images/hero_wedding.png',
-        '/images/cinema_rig.png',
       ])
       await cache.put(offline, response)
       await self.skipWaiting()
@@ -51,6 +46,7 @@ self.addEventListener('fetch', (event) => {
       if (saved && url.pathname.startsWith('/assets/')) return saved
       try {
         const r = await fetch(event.request)
+        if (saved && r.status >= 500) return saved
         if (r.ok) await cache.put(event.request, r.clone())
         return r
       } catch (e) {

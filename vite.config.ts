@@ -45,10 +45,9 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: Object.fromEntries(
-      ['/api', '/oauth2/authorization', '/login/oauth2', '/actuator'].map((k) => [
-        k,
-        { target: 'http://127.0.0.1:4100', changeOrigin: false },
-      ]),
+      ['/api', '^/images/.+\\.webp(?:\\?|$)', '/oauth2/authorization', '/login/oauth2', '/actuator'].map(
+        (k) => [k, { target: 'http://127.0.0.1:4100', changeOrigin: false }],
+      ),
     ),
   },
   build: {

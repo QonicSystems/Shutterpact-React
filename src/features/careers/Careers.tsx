@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { studioPhoto } from '../catalog/photography'
 import { application } from '../../../shared/contracts'
 import { useData, api } from '../../services/http'
 import { Dialog, formData, Notice, Result, useAction } from '../../components/ui'
@@ -42,7 +43,11 @@ export default function Careers() {
   return (
     <main className="wrap careers sp-stack">
       <section className="sp-heading">
-        <img className="print" src="/images/service-editing.jpg" alt="Studio editing suite" />
+        <img
+          className="print"
+          src={studioPhoto('/images/studio/crew.webp')}
+          alt="A photography crew in the studio"
+        />
         <p className="eyebrow">Careers at ShutterPact</p>
         <h1>Join our team</h1>
         <p>Work with photographers, editors and filmmakers across India.</p>

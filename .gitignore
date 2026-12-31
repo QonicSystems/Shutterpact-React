@@ -20,3 +20,24 @@ playwright-report/
 .local/
 
 release-artifacts/
+
+# Photography lives in Google Drive. Keep only brand vectors in public/images.
+public/images/*
+!public/images/*.svg
+*.[wW][eE][bB][pP]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[aA][vV][iI][fF]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[gG][iI][fF]
+*.[pP][nN][gG]
+!public/icon-*.png
+!server/resources/brand/logo.png
+!server/resources/pdf/founder-signature.png
+!android/app/src/main/res/*/ic_launcher*.png
+!android/app/src/main/res/drawable-xxxhdpi/launch_brand.png
+!ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png
+!ios/App/App/Assets.xcassets/Splash.imageset/*.png

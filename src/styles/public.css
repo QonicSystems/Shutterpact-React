@@ -76,7 +76,7 @@
 }
 .showcase-photo img {
   aspect-ratio: 1.19;
-  object-position: center 71%;
+  object-position: center;
   grid-area: 1/1;
 }
 .showcase-photo .arriving {
@@ -264,6 +264,20 @@
 .careers .sp-heading .btn {
   margin-top: 20px;
 }
+.crew-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 18px;
+}
+.crew-intro img {
+  aspect-ratio: 1.72;
+}
+@media (max-width: 680px) {
+  .crew-intro {
+    grid-template-columns: 1fr;
+  }
+}
 .stories {
   display: grid;
   gap: clamp(38px, 7vw, 110px);
@@ -281,7 +295,7 @@
   order: 2;
 }
 .stories .sp-photo {
-  aspect-ratio: 1.16;
+  aspect-ratio: 1.42;
 }
 .stories h3 {
   font-size: clamp(30px, 3vw, 48px);
@@ -419,7 +433,7 @@
   letter-spacing: 0;
 }
 .group-cover img {
-  aspect-ratio: 0.95;
+  aspect-ratio: 1.22;
 }
 :is(.picks, .service-group) article {
   display: flex;
@@ -437,7 +451,7 @@
   flex: 0 0 24%;
 }
 :is(.picks, .service-group) article > a img {
-  aspect-ratio: 1;
+  aspect-ratio: 1.5;
 }
 :is(.picks, .service-group) p {
   font-size: 14px;
@@ -501,7 +515,7 @@
   margin-bottom: 3vw;
 }
 .service-view .sp-photo {
-  aspect-ratio: 1;
+  aspect-ratio: 1.4;
 }
 .service-view h1 {
   font-size: clamp(32px, 4vw, 52px);
@@ -511,7 +525,7 @@
     grid-template-columns: 1fr;
   }
   .picks article {
-    grid-template-columns: min(24%, 158px) minmax(0, 1fr);
+    grid-template-columns: min(31%, 158px) minmax(0, 1fr);
   }
   .intro .sp-row {
     gap: 10px 16px;
@@ -523,8 +537,11 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+  .service-group article > a {
+    flex-basis: min(31%, 145px);
+  }
   .service-group article > .sp-stack {
-    flex: 1 1 70%;
+    flex: 1 1 62%;
   }
   .service-group .order-row {
     width: 100%;
@@ -636,8 +653,8 @@
     align-items: stretch;
   }
   .group-cover img {
-    aspect-ratio: 2.25;
-    object-position: center 55%;
+    aspect-ratio: 1.75;
+    object-position: center;
   }
   .service-view .sp-two {
     gap: 14px;
@@ -771,4 +788,9 @@
   .web-shell .exposures i {
     width: 5px;
   }
+}
+.category-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
