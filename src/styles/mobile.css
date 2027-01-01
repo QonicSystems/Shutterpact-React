@@ -499,12 +499,16 @@
   }
   .app-home {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* Intrinsic image and text widths must not expand the two landscape columns. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 5%;
     align-items: center;
   }
   .app-home :is(.suggestions, details, .testimonials) {
     grid-column: 1/-1;
+  }
+  .app-home > * {
+    min-width: 0;
   }
   .app-home .app-tools {
     margin: 0;
@@ -552,6 +556,10 @@
   }
   .app-shell .group-cover > :first-child {
     aspect-ratio: 1.45;
+  }
+  .app-home .categories {
+    grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+    row-gap: 10px;
   }
   .categories span {
     width: 44px;
