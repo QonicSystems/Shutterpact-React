@@ -41,3 +41,5 @@ public/images/*
 !android/app/src/main/res/drawable-xxxhdpi/launch_brand.png
 !ios/App/App/Assets.xcassets/AppIcon.appiconset/*.png
 !ios/App/App/Assets.xcassets/Splash.imageset/*.png
+
+.vercel/

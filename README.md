@@ -3,6 +3,8 @@
 <img src="public/images/brand.svg" width="260" alt="ShutterPact">
 
 ShutterPact is a photography studio booking system. Customers compare services, reserve dates, pay, sign a service agreement, follow production and receive finished work. The studio manages people, schedules, payments and delivery in the same application.
+See the [Vercel Services deployment guide](docs/VERCEL.md) for the web, API and worker configuration.
+
 
 **Shutterpact-React** is an independent npm workspace. React, the Node API, the background worker, database migrations and the mobile projects all live here. No Java service, legacy database connection or legacy checkout is needed to run it.
 

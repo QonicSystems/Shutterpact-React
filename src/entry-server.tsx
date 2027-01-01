@@ -5,7 +5,9 @@ import Root from './app/Root'
 export async function render(path: string, api: string) {
   const client = new QueryClient()
   if (path === '/careers') {
-    const response = await fetch(api + '/api/careers/positions', { signal: AbortSignal.timeout(4000) })
+    const response = await fetch(new URL('api/careers/positions', api), {
+      signal: AbortSignal.timeout(4000),
+    })
     if (!response.ok) throw Error('Careers unavailable')
     client.setQueryData(['careers/positions', undefined], await response.json())
   }

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile#app",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "server",
+          "format": "url",
+          "env": "SERVER_URL"
+        }
+      ]
+    },
+    "server": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile#server"
+    }
+  },
+  "daemons": {
+    "worker": {
+      "root": ".",
+      "entrypoint": "Dockerfile#worker",
+      "instances": {
+        "sin1": 1
+      }
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/oauth2/authorization/google",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/login/oauth2/code/google",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/actuator/health",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/actuator/info",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/actuator/metrics",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/images/(.*)\\.webp",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}

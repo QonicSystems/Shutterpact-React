@@ -1,0 +1,12 @@
+.local/
+release-artifacts/
+android/
+ios/
+**/.env*
+**/*service-account*.json
+**/*.key
+**/*.pem
+node_modules/
+dist/
+server/dist/
+test-results/

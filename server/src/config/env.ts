@@ -1,8 +1,18 @@
 import { config } from 'dotenv'
-import { existsSync } from 'node:fs'
+import { existsSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { z } from 'zod'
 export const root = existsSync('server/src') ? 'server' : '.'
 config({ path: root + '/.env', quiet: true })
+// Vercel supplies credentials at runtime. Keep them out of the image and browser builds.
+for (const prefix of ['GOOGLE_SERVICE_ACCOUNT', 'GOOGLE_PHOTO_SERVICE_ACCOUNT']) {
+  const raw = process.env[prefix + '_JSON']
+  if (!raw || process.env[prefix + '_FILE']) continue
+  const credential = join(mkdtempSync(join(tmpdir(), 'sp-google-')), 'account.json')
+  writeFileSync(credential, raw, { mode: 0o600 })
+  process.env[prefix + '_FILE'] = credential
+}
 const env = z
   .object({
     DATABASE_URL: z.url(),

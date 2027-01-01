@@ -1,5 +1,6 @@
+import { request as httpsRequest } from 'node:https'
 import { createHash } from 'node:crypto'
-import { createServer, request } from 'node:http'
+import { createServer, request as httpRequest } from 'node:http'
 import { createReadStream } from 'node:fs'
 import { readFile, stat } from 'node:fs/promises'
 import { extname, resolve } from 'node:path'
@@ -21,7 +22,10 @@ const brandAssets = new Set([
 const release = createHash('sha256').update(shell).update(workerTemplate)
 for (const asset of brandAssets) release.update(await readFile('dist' + asset))
 const worker = workerTemplate.replace(/sp-public-v\d+/, 'sp-public-' + release.digest('hex').slice(0, 16))
-const upstream = new URL(process.env.API_ORIGIN || 'http://127.0.0.1:4100')
+if (process.env.NODE_ENV === 'production' && !process.env.SERVER_URL && !process.env.API_ORIGIN)
+  throw Error('Missing server binding or local API_ORIGIN')
+const upstream = new URL(process.env.SERVER_URL || process.env.API_ORIGIN || 'http://127.0.0.1:4100')
+const request = upstream.protocol === 'https:' ? httpsRequest : httpRequest
 const assets = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
@@ -142,7 +146,7 @@ createServer(async (req, res) => {
     let doc = shell
     if (['/', '/careers', '/privacy', '/terms', '/refund'].includes(pathname)) {
       try {
-        const { html, state } = await render(pathname, upstream.origin)
+        const { html, state } = await render(pathname, upstream.href)
         doc = shell
           .replace('<!--app-->', () => html)
           .replace(
@@ -162,6 +166,8 @@ createServer(async (req, res) => {
     if (!res.headersSent) res.writeHead(400)
     res.end()
   }
-}).listen(Number(process.env.WEB_PORT || 4173), process.env.WEB_HOST || '127.0.0.1', () =>
-  console.log('ShutterPact web server listening'),
+}).listen(
+  Number(process.env.WEB_PORT || process.env.PORT || 4173),
+  process.env.WEB_HOST || '127.0.0.1',
+  () => console.log('ShutterPact web server listening'),
 )
