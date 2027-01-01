@@ -3,7 +3,7 @@ import { deliveryToken, ownerMode } from './delivery-auth'
 import { driveFiles as drive, folderMetadata, folderType, googleToken } from './google-api'
 import { DateTime } from 'luxon'
 import { get, ready } from '../config/env'
-import { check, byId, update } from '../db'
+import { check, byId, update, transaction } from '../db'
 import { closed } from '../../../shared/contracts'
 
 async function request(url: string, method = 'GET', body?: object, readUploads = false) {
@@ -159,18 +159,24 @@ export async function calendar(id: string, remove?: string) {
     check(result.ok || [404, 410].includes(result.status), 'Calendar removal failed', 502)
     return
   }
-  const b = await byId('booking', id)
-  if (closed(b.status)) return
-  const eventId = b.google_cal_event_id || b.id.replaceAll('-', '')
-  const event = {
-    summary: b.reference_no + ' • ' + b.event_name,
-    location: [b.venue_name, b.venue_address, b.city].filter(Boolean).join(', '),
-    start: { date: b.event_date },
-    end: { date: DateTime.fromISO(b.event_date).plus({ days: 1 }).toISODate() },
-  }
-  const response = b.google_cal_event_id
-    ? await request(base + '/' + eventId, 'PATCH', event)
-    : await request(base, 'POST', { ...event, id: eventId })
-  check(response.ok || response.status === 409, 'Calendar sync failed.', 502)
-  await update('booking', id, { google_cal_event_id: eventId })
+  // Serialize with cancellation and rescheduling until the event ID is recorded.
+  await transaction(async () => {
+    const b = await byId('booking', id, true)
+    if (closed(b.status)) return
+    const eventId = b.google_cal_event_id || b.id.replaceAll('-', '')
+    const event = {
+      summary: b.reference_no + ' • ' + b.event_name,
+      location: [b.venue_name, b.venue_address, b.city].filter(Boolean).join(', '),
+      start: { date: b.event_date },
+      end: { date: DateTime.fromISO(b.event_date).plus({ days: 1 }).toISODate() },
+    }
+    const patch = () => request(base + '/' + encodeURIComponent(eventId), 'PATCH', event)
+    let response = b.google_cal_event_id
+      ? await patch()
+      : await request(base, 'POST', { ...event, id: eventId })
+    // A previous insert may have succeeded before the worker recorded the event ID.
+    if (!b.google_cal_event_id && response.status === 409) response = await patch()
+    check(response.ok, 'Calendar sync failed.', 502)
+    await update('booking', id, { google_cal_event_id: eventId })
+  })
 }

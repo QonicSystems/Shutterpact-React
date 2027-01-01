@@ -111,7 +111,7 @@ The optional snapshot seeds 53 services, four time-limited promotions, twelve po
 | Sign-in | Configure `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Register the HTTPS public origin plus `/login/oauth2/code/google` as the callback. Configure both reCAPTCHA site and secret keys together. |
 | Customer Drive | Follow [Gmail delivery setup](docs/DRIVE.md) for owner authorization, gallery access and worker verification. Keep customer files separate from studio photos. |
 | Calendar | Enable Calendar API, set `GOOGLE_CALENDAR_ID` and grant the calendar service account access. Use `GOOGLE_SERVICE_ACCOUNT_FILE` outside the checkout or `GOOGLE_SERVICE_ACCOUNT_JSON` in production. |
-| Payments | `PAYMENT_MODE` is `disabled`, `simulator`, `mock` or `paytm`. For Paytm set merchant ID and key, approved host, website, channel and industry. Configure the callback at `/api/payments/paytm/callback`. The separate capture webhook requires `WEBHOOK_SECRET`. Never enable sandbox modes in production. |
+| Payments | `PAYMENT_MODE` is `disabled`, `simulator`, `mock` or `paytm`. Set PAYTM_MID, PAYTM_KEY and PAYTM_WEBSITE from the merchant dashboard. Use PAYTM_HOST=https://secure.paytmpayments.com in production. Keep payments disabled until staging checkout and signed status checks pass. Configure the callback at `/api/payments/paytm/callback`. The separate capture webhook requires `WEBHOOK_SECRET`. Never enable sandbox modes in production. |
 | Assistant | Configure the compatible chat completions base URL, model and optional API key. The administrator should review the provider's handling of customer content before enabling it. Draft replies require a manual send. |
 | Web push | `VAPID_PUBLIC_KEY` is exposed as public configuration. The worker displays received messages and handles clicks. There is no native push enrollment or subscription management workflow. |
 
@@ -158,7 +158,7 @@ avdmanager create avd -n ShutterPact_API37 -d pixel_7 -k "system-images;android-
 
 ### Configure physical devices and distribution
 
-Set `VITE_PUBLIC_ORIGIN` to the reachable HTTPS domain before building. If the API uses another HTTPS origin set `VITE_API_BASE_URL` as well. The native app uses the system browser for OAuth and payment handoffs. Secure storage holds refresh credentials and the saved native draft. File downloads are shared from a short-lived cache.
+Run `npm run mobile:production` to sync both platforms for shutterpact.qonicsystems.com. For other domains set `VITE_PUBLIC_ORIGIN` to the reachable HTTPS domain before building. If the API uses another HTTPS origin set `VITE_API_BASE_URL` as well. The native app uses the system browser for OAuth and payment handoffs. Secure storage holds refresh credentials and the saved native draft. File downloads are shared from a short-lived cache.
 
 1. Run `npm run mobile` to build `dist/native`, derive the associated domain from the configured hostname and sync both Capacitor projects. Run this again after code, plugin or domain changes. Always sync again with the deployment origin after testing locally.
 2. **iOS** requires macOS, full Xcode and an installed simulator runtime. Run `npx cap open ios`. Select the App target, a signing team and the associated domains capability. Use an iOS 16 or newer destination. For a simulator build run `xcodebuild -project ios/App/App.xcodeproj -scheme App -destination 'generic/platform=iOS Simulator' CODE_SIGN_IDENTITY=- build`. Use Product → Archive for a signed distribution build.

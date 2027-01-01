@@ -15,7 +15,8 @@ if (
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL })
 await client.connect()
 const require = createRequire(import.meta.url)
-const { expire } = require('../server/src/jobs/scheduler.ts')
+const { queue } = require('../server/src/jobs/events.ts')
+const { expire, processNext } = require('../server/src/jobs/scheduler.ts')
 const { pool } = require('../server/src/db/index.ts')
 async function request(path, token = '', body, method = body ? 'POST' : 'GET', expected = 200) {
   const response = await fetch(base + '/api/' + path, {
@@ -209,6 +210,14 @@ try {
   assert.equal(await expire(), 1)
   assert.equal(await expire(), 0)
   assert.equal((await request('bookings/' + current.id, t)).status, 'CANCELLED')
+  // Exercise the encrypted worker queue without contacting an external provider.
+  const dedup = randomUUID()
+  await queue('calendar', { id: current.id }, dedup)
+  await queue('calendar', { id: current.id }, dedup)
+  assert.equal(await processNext(), true)
+  const jobs = await client.query('select status,attempts,payload from outbox where dedup=$1', [dedup])
+  assert.deepEqual(jobs.rows, [{ status: 'SENT', attempts: 1, payload: {} }])
+
   assert.equal((await request('calendar/availability?month=2035-11'))[fixture.eventDate], 1)
   const otp = String(100000 + Math.floor(Math.random() * 900000))
   await client.query(

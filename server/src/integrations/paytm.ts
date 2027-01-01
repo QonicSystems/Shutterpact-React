@@ -1,5 +1,5 @@
 import checksum from 'paytmchecksum'
-import { cfg, get, ready } from '../config/env'
+import { cfg, get, ready, production } from '../config/env'
 import { check, type Row } from '../db'
 import Decimal from 'decimal.js'
 const mode = cfg.PAYMENT_MODE
@@ -8,7 +8,9 @@ export const gatewayReady = () =>
   mode === 'mock' ||
   (mode === 'paytm' &&
     ready('PAYTM_MID', 'PAYTM_KEY', 'PAYTM_WEBSITE') &&
-    /^https:\/\/securegw(-stage)?\.paytm\.in$/.test(get('PAYTM_HOST')))
+    (get('PAYTM_HOST') === 'https://secure.paytmpayments.com' ||
+      (!production && get('PAYTM_HOST') === 'https://securestage.paytmpayments.com')) &&
+    (!production || get('PAYTM_WEBSITE') !== 'WEBSTAGING'))
 const key = () => (mode === 'simulator' ? cfg.JWT_SECRET.slice(0, 16) : get('PAYTM_KEY'))
 const mid = () => (mode === 'simulator' ? 'LocalStudio' : get('PAYTM_MID'))
 export async function paymentForm(order: Row<'orders'>) {
@@ -19,18 +21,44 @@ export async function paymentForm(order: Row<'orders'>) {
       redirect: '/payment/paytm-sim?orderId=' + encodeURIComponent(order.id) + '&amount=' + amount,
     }
   check(mode === 'paytm' && gatewayReady(), 'Payments are unavailable.', 503)
-  const params: Record<string, string> = {
-    MID: mid(),
-    ORDER_ID: order.id,
-    CUST_ID: order.booking_id,
-    TXN_AMOUNT: amount,
-    CHANNEL_ID: get('PAYTM_CHANNEL_ID') || 'WEB',
-    WEBSITE: get('PAYTM_WEBSITE'),
-    INDUSTRY_TYPE_ID: get('PAYTM_INDUSTRY_TYPE') || 'Retail',
-    CALLBACK_URL: cfg.PUBLIC_ORIGIN + '/api/payments/paytm/callback',
+  const identity = { mid: mid(), orderId: order.id }
+  const query = '?' + new URLSearchParams(identity)
+  const base = get('PAYTM_HOST') + '/theia/api/v1/'
+  const body = {
+    ...identity,
+    requestType: 'Payment',
+    websiteName: get('PAYTM_WEBSITE'),
+    callbackUrl: cfg.PUBLIC_ORIGIN + '/api/payments/paytm/callback',
+    txnAmount: { value: new Decimal(amount).toFixed(2), currency: 'INR' },
+    userInfo: { custId: order.booking_id },
   }
-  params.CHECKSUMHASH = await checksum.generateSignature(params, key())
-  return { amount, paytmUrl: get('PAYTM_HOST') + '/order/process', params }
+  const head = { signature: await checksum.generateSignature(JSON.stringify(body), key()) }
+  const response = await fetch(base + 'initiateTransaction' + query, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ body, head }),
+    redirect: 'error',
+    signal: AbortSignal.timeout(12000),
+  })
+  const result = (await response.json()) as {
+    body?: { resultInfo?: { resultStatus?: string }; txnToken?: string }
+    head?: { signature?: string }
+  }
+  check(
+    response.ok &&
+      result.body?.resultInfo?.resultStatus === 'S' &&
+      typeof result.body.txnToken === 'string' &&
+      result.body.txnToken &&
+      result.head?.signature &&
+      checksum.verifySignature(JSON.stringify(result.body), key(), result.head.signature),
+    'Unable to verify Paytm checkout.',
+    502,
+  )
+  return {
+    amount,
+    paytmUrl: base + 'showPaymentPage' + query,
+    params: { ...identity, txnToken: result.body.txnToken },
+  }
 }
 export async function simulated(order: Row<'orders'>, ok: boolean) {
   check(mode === 'simulator')
@@ -66,6 +94,7 @@ export async function verified(order: Row<'orders'>, input: Record<string, strin
     const body = { mid: mid(), orderId: order.id }
     const head = { signature: await checksum.generateSignature(JSON.stringify(body), key()) }
     const response = await fetch(get('PAYTM_HOST') + '/v3/order/status', {
+      redirect: 'error',
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ body, head }),

@@ -27,6 +27,17 @@
             </intent-filter>
 
             <!-- app-links -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="shutterpact.qonicsystems.com" />
+                <data android:path="/oauth2/redirect" />
+                <data android:pathPrefix="/dashboard/bookings/" />
+                <data android:path="/cart" />
+                <data android:path="/book/confirmation" />
+            </intent-filter>
             <!-- end-app-links -->
         </activity>
 

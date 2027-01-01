@@ -21,6 +21,7 @@
     "drive:connect": "tsx server/tools/drive-connect.ts",
     "db:migrate": "npm run migrate -w server",
     "db:seed": "npm run seed -w server",
+    "mobile:production": "VITE_PUBLIC_ORIGIN=https://shutterpact.qonicsystems.com VITE_API_BASE_URL=https://shutterpact.qonicsystems.com npm run mobile",
     "mobile": "node scripts/native.mjs && vite build --mode native --outDir dist/native && cap sync",
     "local": "node scripts/local.mjs",
     "test:integration": "node scripts/studio.mjs integration",
