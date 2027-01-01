@@ -1,3 +1,4 @@
+import { driveReady } from '../integrations/delivery-auth'
 import { z } from 'zod'
 import { DateTime } from 'luxon'
 import { controller, type Ctx } from '../http/controller'
@@ -284,7 +285,7 @@ export default [
         sms: ready('FAST2SMS_API_KEY'),
         whatsapp: ready('FAST2SMS_API_KEY', 'FAST2SMS_WHATSAPP_PHONE_NUMBER_ID'),
         googleSignIn: ready('GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'),
-        googleDrive: ready('GOOGLE_SERVICE_ACCOUNT_FILE'),
+        googleDrive: driveReady(),
         googleCalendar: ready('GOOGLE_SERVICE_ACCOUNT_FILE', 'GOOGLE_CALENDAR_ID'),
         aiAssistant: aiReady(),
         webPush: ready('VAPID_PUBLIC_KEY'),

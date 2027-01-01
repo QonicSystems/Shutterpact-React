@@ -1,15 +1,18 @@
-import { driveFiles as drive, folderMetadata, googleToken } from './google-api'
+import { readFile } from 'node:fs/promises'
+import { deliveryToken, ownerMode } from './delivery-auth'
+import { driveFiles as drive, folderMetadata, folderType, googleToken } from './google-api'
 import { DateTime } from 'luxon'
 import { get, ready } from '../config/env'
 import { check, byId, update } from '../db'
 import { closed } from '../../../shared/contracts'
 
-async function request(url: string, method = 'GET', body?: object) {
-  check(ready('GOOGLE_SERVICE_ACCOUNT_FILE'), 'Google service account is not configured.', 503)
-  const token = await googleToken(
-    get('GOOGLE_SERVICE_ACCOUNT_FILE'),
-    url.includes('/drive/') ? 'drive' : 'calendar.events',
-  )
+async function request(url: string, method = 'GET', body?: object, readUploads = false) {
+  const isDrive = url.startsWith(drive)
+  if (!isDrive)
+    check(ready('GOOGLE_SERVICE_ACCOUNT_FILE'), 'Google service account is not configured.', 503)
+  const token = isDrive
+    ? await deliveryToken(readUploads)
+    : await googleToken(get('GOOGLE_SERVICE_ACCOUNT_FILE'), 'calendar.events')
   return fetch(url, {
     method,
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -28,7 +31,40 @@ export function folderId(link: string) {
   check(id && /^[\w-]+$/.test(id), 'Invalid folder link.', 400)
   return id
 }
-export async function share(link: string, emailAddress: string, role: 'reader' | 'writer') {
+export async function verifyFolder(link: string, bookingId: string) {
+  const id = folderId(link)
+  if (!ownerMode()) return
+  const response = await request(
+    drive + '/' + id + '?fields=parents,trashed,mimeType,appProperties,ownedByMe,owners(emailAddress)',
+  )
+  check(response.ok, 'Cannot verify this Google Drive folder.', 502)
+  const folder = (await response.json()) as {
+    parents?: string[]
+    trashed: boolean
+    mimeType: string
+    appProperties?: { bookingId: string }
+    ownedByMe: boolean
+    owners?: { emailAddress: string }[]
+  }
+  check(
+    folder.ownedByMe &&
+      !folder.trashed &&
+      folder.mimeType === folderType &&
+      folder.parents?.includes(get('GOOGLE_DRIVE_FOLDER_ID')) &&
+      folder.appProperties?.bookingId === bookingId,
+    'Use the delivery folder created for this booking.',
+    403,
+  )
+  return folder.owners?.[0]?.emailAddress
+}
+export async function share(
+  link: string,
+  emailAddress: string,
+  role: 'reader' | 'writer',
+  bookingId: string,
+) {
+  const owner = await verifyFolder(link, bookingId)
+  if (owner && owner.toLowerCase() === emailAddress.trim().toLowerCase()) return
   const res = await request(
     drive + '/' + folderId(link) + '/permissions?supportsAllDrives=true&sendNotificationEmail=false',
     'POST',
@@ -36,36 +72,80 @@ export async function share(link: string, emailAddress: string, role: 'reader' |
   )
   check(res.ok, 'Google Drive could not grant access.', 502)
 }
-export async function createFolder(name: string, email: string) {
+export async function createFolder(name: string, email: string, bookingId: string) {
   const parent = get('GOOGLE_DRIVE_FOLDER_ID')
-  const res = await request(
-    drive + '?supportsAllDrives=true&fields=id',
-    'POST',
-    folderMetadata(name, parent),
-  )
+  if (ownerMode()) {
+    check(/^[\w-]+$/.test(parent), 'Missing or invalid delivery root.', 503)
+    const response = await request(
+      drive +
+        '/' +
+        parent +
+        '?fields=ownedByMe,trashed,mimeType,appProperties,permissions(type,role,emailAddress)',
+    )
+    check(response.ok, 'Cannot verify the delivery root.', 502)
+    const root = (await response.json()) as {
+      ownedByMe: boolean
+      trashed: boolean
+      mimeType: string
+      appProperties?: { purpose: string }
+      permissions?: { type: string; role: string; emailAddress?: string }[]
+    }
+    const reader = JSON.parse(await readFile(get('GOOGLE_DRIVE_READER_FILE'), 'utf8')).client_email
+    check(
+      reader &&
+        root.ownedByMe &&
+        !root.trashed &&
+        root.mimeType === folderType &&
+        root.appProperties?.purpose === 'shutterpact-deliveries' &&
+        root.permissions?.some((p) => p.emailAddress === reader && p.role === 'reader') &&
+        root.permissions.every(
+          (p) =>
+            p.role === 'owner' || (p.type === 'user' && p.role === 'reader' && p.emailAddress === reader),
+        ),
+      'Keep the delivery root private and grant only the delivery reader Viewer access.',
+      503,
+    )
+  }
+  const res = await request(drive + '?supportsAllDrives=true&fields=id', 'POST', {
+    ...folderMetadata(name, parent),
+    appProperties: { bookingId },
+    ...(ownerMode() && { writersCanShare: false }),
+  })
   check(res.ok, 'Google Drive could not create a folder.', 502)
   const link = 'https://drive.google.com/drive/folders/' + ((await res.json()) as { id: string }).id
-  await share(link, email, 'writer')
+  await share(link, email, 'writer', bookingId)
   return link
 }
 export type DriveFile = { id: string; name: string; mimeType: string; size: string; webViewLink: string }
-export async function files(link: string) {
+export async function files(link: string, bookingId: string) {
+  await verifyFolder(link, bookingId)
   const params = new URLSearchParams({
     q: "'" + folderId(link) + "' in parents and trashed=false",
-    fields: 'files(id,name,mimeType,size,thumbnailLink,webViewLink)',
+    fields: 'nextPageToken,files(id,name,mimeType,size,thumbnailLink,webViewLink)',
     pageSize: '200',
     orderBy: 'name',
     supportsAllDrives: 'true',
     includeItemsFromAllDrives: 'true',
   })
-  const res = await request(drive + '?' + params)
-  check(res.ok, 'Unable to load Drive files.', 502)
-  return ((await res.json()) as { files: DriveFile[] }).files || []
+  const items: DriveFile[] = []
+  for (;;) {
+    const res = await request(drive + '?' + params, 'GET', undefined, true)
+    check(res.ok, 'Unable to load Drive files.', 502)
+    const page = (await res.json()) as { files?: DriveFile[]; nextPageToken?: string }
+    items.push(...(page.files || []))
+    if (!page.nextPageToken) return items
+    params.set('pageToken', page.nextPageToken)
+  }
 }
-export async function download(link: string, id: string) {
-  const item = (await files(link)).find((f) => f.id === id)
+export async function download(link: string, id: string, bookingId: string) {
+  const item = (await files(link, bookingId)).find((f) => f.id === id)
   check(item, 'File is outside the booking folder.')
-  const res = await request(drive + '/' + encodeURIComponent(id) + '?alt=media&supportsAllDrives=true')
+  const res = await request(
+    drive + '/' + encodeURIComponent(id) + '?alt=media&supportsAllDrives=true',
+    'GET',
+    undefined,
+    true,
+  )
   check(res.ok, 'Unable to open this file.', 502)
   return { file: item, data: Buffer.from(await res.arrayBuffer()) }
 }

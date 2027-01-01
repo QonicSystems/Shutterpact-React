@@ -43,3 +43,6 @@ public/images/*
 !ios/App/App/Assets.xcassets/Splash.imageset/*.png
 
 .vercel/
+
+**/client_secret*.json
+**/shutterpact-*.json

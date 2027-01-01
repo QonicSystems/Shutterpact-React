@@ -15,7 +15,7 @@ import {
 } from '../db'
 import { email, notify, queue, logEvent } from '../jobs/events'
 import * as drive from '../integrations/google'
-import { ready } from '../config/env'
+import { driveReady, ownerMode } from '../integrations/delivery-auth'
 import { owned, entitlement, customerLink } from './booking/core'
 import { controller, type Ctx } from '../http/controller'
 export function working(b: Booking) {
@@ -28,7 +28,8 @@ export function working(b: Booking) {
 export async function release(b: Booking) {
   check(entitlement(b) && b.delivery_drive_link, 'Final approval required', 409)
   const link = b.delivery_drive_link
-  if (ready('GOOGLE_SERVICE_ACCOUNT_FILE') && b.customer_email) await queue('release', { id: b.id, link })
+  if (ownerMode()) check(driveReady(), 'Drive configuration is incomplete', 503)
+  if (driveReady() && (ownerMode() || b.customer_email)) await queue('release', { id: b.id, link })
   else {
     check(!b.working_drive_link, 'Drive integration is unavailable', 503)
     await completeRelease(b, link)
@@ -50,7 +51,7 @@ export async function completeRelease(b: Booking, link: string) {
 }
 export async function stage(b: Booking, link: string) {
   working(b)
-  drive.folderId(z.url().parse(link))
+  await drive.verifyFolder(z.url().parse(link), b.id)
   const saved = await update('booking', b.id, {
     delivery_drive_link: link,
     status: delivered(b.status) ? b.status : 'READY',
@@ -154,7 +155,7 @@ export async function folder(b: Booking, user: User, revision = false, adminPrep
   )
   const n = old ? b.deliverable_revision + 1 : 0
   const suffix = n ? 'Revision_' + String(n).padStart(2, '0') : ''
-  const link = await drive.createFolder('ShutterPact — ' + b.reference_no + ' ' + suffix, user.email)
+  const link = await drive.createFolder('ShutterPact — ' + b.reference_no + ' ' + suffix, user.email, b.id)
   const saved = await update('booking', b.id, { working_drive_link: link, deliverable_revision: n })
   if (n)
     await insert('checklist_item', {
@@ -175,7 +176,7 @@ export async function delivery(c: Ctx, action: 'status' | 'create' | 'recreate' 
     working(b)
     if (action === 'create' || action === 'recreate') return folder(b, c.user, action === 'recreate')
     const link = b.working_drive_link,
-      n = link ? (await drive.files(link)).length : 0
+      n = link ? (await drive.files(link, b.id)).length : 0
     if (n)
       for (const item of await list(
         'checklist_item',
@@ -203,8 +204,8 @@ export async function gallery({ p, user, res }: Ctx) {
   const b = await owned(p.id, user)
   const link = user.id === b.customer_id ? entitlement(b) && b.released_link : b.delivery_drive_link
   check(link, 'No verified delivery yet.')
-  if (!p.fileId) return { folderLink: link, files: await drive.files(link) }
-  const file = await drive.download(link, p.fileId)
+  if (!p.fileId) return { folderLink: link, files: await drive.files(link, b.id) }
+  const file = await drive.download(link, p.fileId, b.id)
   const isImage = /^image\/(jpeg|png|gif|webp|avif)$/.test(file.file.mimeType)
   if (!isImage) res.header('Content-Disposition', 'attachment')
   return res.type(isImage ? file.file.mimeType : 'application/octet-stream').send(file.data)

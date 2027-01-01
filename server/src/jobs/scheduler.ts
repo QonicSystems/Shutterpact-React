@@ -68,7 +68,7 @@ async function execute(job: Row<'outbox'>) {
       const b = await byId('booking', data.id, true)
       if (!entitlement(b) || b.delivery_drive_link !== data.link) return
       const address = b.customer_email || (await byId('users', b.customer_id)).email
-      await share(data.link, address, 'reader')
+      await share(data.link, address, 'reader', b.id)
       await completeRelease(b, data.link)
     })
   if (job.kind === 'mail') {

@@ -6,7 +6,7 @@ import { z } from 'zod'
 export const root = existsSync('server/src') ? 'server' : '.'
 config({ path: root + '/.env', quiet: true })
 // Vercel supplies credentials at runtime. Keep them out of the image and browser builds.
-for (const prefix of ['GOOGLE_SERVICE_ACCOUNT', 'GOOGLE_PHOTO_SERVICE_ACCOUNT']) {
+for (const prefix of ['GOOGLE_SERVICE_ACCOUNT', 'GOOGLE_PHOTO_SERVICE_ACCOUNT', 'GOOGLE_DRIVE_READER']) {
   const raw = process.env[prefix + '_JSON']
   if (!raw || process.env[prefix + '_FILE']) continue
   const credential = join(mkdtempSync(join(tmpdir(), 'sp-google-')), 'account.json')

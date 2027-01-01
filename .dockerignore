@@ -19,3 +19,6 @@ docs/*
 **/*.pem
 **/*service-account*.json
 **/.DS_Store
+
+**/client_secret*.json
+**/shutterpact-*.json

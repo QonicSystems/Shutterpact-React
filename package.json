@@ -18,6 +18,7 @@
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run && node scripts/studio.mjs integration",
     "test:e2e": "npm run build && node scripts/studio.mjs browser",
+    "drive:connect": "tsx server/tools/drive-connect.ts",
     "db:migrate": "npm run migrate -w server",
     "db:seed": "npm run seed -w server",
     "mobile": "node scripts/native.mjs && vite build --mode native --outDir dist/native && cap sync",
