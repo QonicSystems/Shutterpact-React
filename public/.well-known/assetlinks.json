@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.shutterpact.studio",
+      "sha256_cert_fingerprints": [
+        "77:3A:40:89:B7:2F:FD:C6:CA:5D:1D:85:D7:9F:92:0C:D1:08:85:B2:13:38:0D:D4:BF:6F:48:E5:B9:49:DA:8E"
+      ]
+    }
+  }
+]
